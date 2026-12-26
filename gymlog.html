@@ -1005,6 +1005,36 @@ body.t-mod .bt-big,body.t-mod .bt-g3-v b,body.t-mod .bt-g3-n{font-family:'Chakra
 .wm-foot .wm-nav-btn{flex:0 0 auto;padding:13px 14px}
 .wm-foot .wm-nav-btn.primary{padding:13px 22px;font-size:16px}
 body.t-mod #workout-mode-overlay .wm-title,body.t-mod #workout-mode-overlay .wm-ex-name,body.t-mod .wm-count{font-family:'Chakra Petch','DM Sans',sans-serif}
+
+/* ── v1.42: MAPA DEL CUERPO en la Biblioteca + fuerza por grupo en la Bitácora ── */
+.bm{background:var(--surface,#161616);border:1px solid var(--border,#2e2e2e);border-radius:18px;padding:12px;margin-bottom:12px}
+.bm-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bm-t{font-size:14px;font-weight:700}
+.bm-seg{display:flex;gap:2px;background:var(--bg,#0d0d0d);border:1px solid var(--border,#2e2e2e);border-radius:10px;padding:3px}
+.bm-seg button{height:30px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--muted,#9a9790);font-size:12px;font-weight:700;font-family:inherit;cursor:pointer}
+.bm-seg button.on{background:var(--accent,#E83535);color:var(--on-accent,#fff)}
+.bm-hide{background:none;border:0;color:var(--muted,#9a9790);font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;padding:6px}
+.bm-body{display:flex;gap:12px;align-items:center;margin-top:8px}
+.bm-svg{width:150px;flex-shrink:0;height:auto}
+.bm-svg .z{fill:var(--border,#2e2e2e);stroke:var(--bg,#0d0d0d);stroke-width:2.5;cursor:pointer;transition:fill .15s}
+.bm-svg .z.hot{fill:color-mix(in srgb,var(--accent,#E83535) 38%,var(--border,#2e2e2e))}
+.bm-svg .z.on{fill:var(--accent,#E83535)}
+.bm-svg .n{fill:var(--surface2,#1e1e1e);stroke:var(--bg,#0d0d0d);stroke-width:2.5}
+.bm-svg .l{fill:none;stroke:var(--bg,#0d0d0d);stroke-width:1.5;pointer-events:none}
+.bm-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.bm-k{font-size:12px;color:var(--muted,#9a9790)}
+.bm-name{font-size:22px;font-weight:700;color:var(--accent,#E83535);line-height:1.1}
+.bm-d{font-size:13px;color:var(--muted,#9a9790);line-height:1.35}
+.bm-leg{font-size:11px;color:var(--muted,#9a9790);margin-top:6px;display:flex;align-items:center;gap:6px}
+.bm-leg i{width:12px;height:12px;border-radius:3px;display:inline-block;background:color-mix(in srgb,var(--accent,#E83535) 38%,var(--border,#2e2e2e))}
+.bm-show{width:100%;margin-bottom:10px;padding:10px;border-radius:12px;border:1px dashed var(--border,#2e2e2e);background:none;color:var(--muted,#9a9790);font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
+.kx-g.zone{border-color:var(--accent,#E83535);color:var(--text,#f0ede8);background:var(--red-light,rgba(232,53,53,.18))}
+.bt-fg{display:grid;grid-template-columns:70px 1fr 48px;align-items:center;gap:8px;margin-top:8px;font-size:13px}
+.bt-fg-bar{position:relative;height:10px;border-radius:3px;background:var(--border,#2e2e2e)}
+.bt-fg-bar::after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted,#9a9790)}
+.bt-fg-bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+.bt-fg b{text-align:right;font-family:'DM Mono',monospace;font-weight:500}
+body.t-mod .bm-t,body.t-mod .bm-name{font-family:'Chakra Petch','DM Sans',sans-serif}
 </style>
   <script>
     if ('serviceWorker' in navigator) {
@@ -1517,7 +1547,7 @@ body.t-mod #workout-mode-overlay .wm-title,body.t-mod #workout-mode-overlay .wm-
         <button class="profile-link-btn" onclick="openGuide(0)">📖 Ver la guía de la app</button>
         <button class="profile-link-btn" onclick="exportData()">⬇️ Exportar mis datos (JSON)</button>
         <button onclick="doLogout()" style="width:100%;margin-top:10px;padding:12px;background:none;border:1px solid #2e2e2e;border-radius:var(--radius-sm);color:#666;font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer">Cerrar sesión</button>
-        <div style="text-align:center;font-size:10px;color:#444;font-family:'DM Mono',monospace;letter-spacing:1px;margin-top:14px">KaishuGymLog v1.41</div>
+        <div style="text-align:center;font-size:10px;color:#444;font-family:'DM Mono',monospace;letter-spacing:1px;margin-top:14px">KaishuGymLog v1.42</div>
       </div>
 
       <!-- MIS RUTINAS -->
@@ -1563,7 +1593,7 @@ body.t-mod #workout-mode-overlay .wm-title,body.t-mod #workout-mode-overlay .wm-
   <input class="kx-search" id="kx-q" type="search" placeholder="Buscar: remo, glúteo, polea, mancuernas…" autocomplete="off" oninput="kxRenderLib()"/>
   <div class="kx-groups" id="kx-groups"></div>
   <div class="kx-count" id="kx-lib-count"></div>
-  <div class="kx-scroll"><div id="kx-lib-list"></div></div>
+  <div class="kx-scroll"><div id="kx-map"></div><div id="kx-lib-list"></div></div>
 </div>
 <div class="kx-ov" id="kx-ficha">
   <div class="kx-top"><button class="kx-back" onclick="kxBack()">✕</button><div class="kx-title"></div></div>
@@ -4630,6 +4660,92 @@ function kxCargar() {
 }
 
 /* ── Pantalla biblioteca ── */
+
+/* ── v1.42: MAPA DEL CUERPO ──
+   Silueta propia (frente y espalda). Tocar una zona filtra la Biblioteca por ese músculo (grupo + sub de la
+   base). Las zonas que entrenaste en los últimos 7 días se ven más claras. profile.mapHidden la esconde. */
+const BM_Z = {
+  pecho: { n: 'Pecho', f: e => e.grupo === 'Pecho' },
+  hombros: { n: 'Hombros', f: e => e.grupo === 'Hombros' && !e.sub },
+  biceps: { n: 'Bíceps', f: e => e.grupo === 'Bíceps' && !e.sub },
+  antebrazos: { n: 'Antebrazos', f: e => e.sub === 'Antebrazos', k: /antebrazo/ },
+  core: { n: 'Core', f: e => e.grupo === 'Core' },
+  cuadriceps: { n: 'Cuádriceps', f: e => e.sub === 'Cuádriceps', k: /cuadricep/ },
+  aductores: { n: 'Aductores', f: e => e.sub === 'Aductores' || e.sub === 'Abductores', k: /aductor|abductor/ },
+  pantorrillas: { n: 'Pantorrillas', f: e => e.sub === 'Pantorrillas', k: /gemel|pantorr|soleo/ },
+  trapecio: { n: 'Trapecio', f: e => e.sub === 'Trapecio' || e.sub === 'Cuello', k: /trapecio/ },
+  espalda: { n: 'Espalda', f: e => e.grupo === 'Espalda' && e.sub !== 'Lumbares' },
+  lumbares: { n: 'Lumbares', f: e => e.sub === 'Lumbares', k: /lumbar|erector/ },
+  triceps: { n: 'Tríceps', f: e => e.grupo === 'Tríceps' },
+  gluteos: { n: 'Glúteos', f: e => e.sub === 'Glúteos', k: /glute/ },
+  isquios: { n: 'Isquiotibiales', f: e => e.sub === 'Isquiotibiales', k: /isquio|femoral/ },
+};
+const BM_FRONT = `
+  <circle class="n" cx="100" cy="34" r="21"/><rect class="n" x="91" y="53" width="18" height="14" rx="4"/>
+  <ellipse class="z" data-z="hombros" cx="62" cy="84" rx="17" ry="15"/><ellipse class="z" data-z="hombros" cx="138" cy="84" rx="17" ry="15"/>
+  <path class="z" data-z="pecho" d="M99 70 L74 72 Q66 86 72 106 Q86 114 99 110 Z"/><path class="z" data-z="pecho" d="M101 70 L126 72 Q134 86 128 106 Q114 114 101 110 Z"/>
+  <rect class="z" data-z="biceps" x="40" y="98" width="21" height="52" rx="10"/><rect class="z" data-z="biceps" x="139" y="98" width="21" height="52" rx="10"/>
+  <rect class="z" data-z="antebrazos" x="35" y="154" width="19" height="56" rx="9"/><rect class="z" data-z="antebrazos" x="146" y="154" width="19" height="56" rx="9"/>
+  <rect class="z" data-z="core" x="83" y="114" width="34" height="74" rx="10"/>
+  <path class="z" data-z="core" d="M70 110 Q66 150 74 188 L82 188 L82 114 Z"/><path class="z" data-z="core" d="M130 110 Q134 150 126 188 L118 188 L118 114 Z"/>
+  <path class="n" d="M72 190 L128 190 L122 218 L100 226 L78 218 Z"/>
+  <rect class="z" data-z="cuadriceps" x="71" y="220" width="21" height="94" rx="10"/><rect class="z" data-z="cuadriceps" x="108" y="220" width="21" height="94" rx="10"/>
+  <path class="z" data-z="aductores" d="M93 226 L99 226 L99 300 Q95 304 93 298 Z"/><path class="z" data-z="aductores" d="M101 226 L107 226 L107 298 Q105 304 101 300 Z"/>
+  <rect class="z" data-z="pantorrillas" x="74" y="320" width="22" height="64" rx="11"/><rect class="z" data-z="pantorrillas" x="104" y="320" width="22" height="64" rx="11"/>
+  <path class="l" d="M100 118 V184"/><path class="l" d="M85 138 H115"/><path class="l" d="M85 160 H115"/>`;
+const BM_BACK = `
+  <circle class="n" cx="100" cy="34" r="21"/>
+  <path class="z" data-z="trapecio" d="M88 54 L112 54 L134 74 L100 112 L66 74 Z"/>
+  <ellipse class="z" data-z="hombros" cx="60" cy="84" rx="16" ry="14"/><ellipse class="z" data-z="hombros" cx="140" cy="84" rx="16" ry="14"/>
+  <path class="z" data-z="espalda" d="M98 114 L70 80 Q64 110 74 150 L98 158 Z"/><path class="z" data-z="espalda" d="M102 114 L130 80 Q136 110 126 150 L102 158 Z"/>
+  <rect class="z" data-z="triceps" x="40" y="98" width="21" height="52" rx="10"/><rect class="z" data-z="triceps" x="139" y="98" width="21" height="52" rx="10"/>
+  <rect class="z" data-z="antebrazos" x="35" y="154" width="19" height="56" rx="9"/><rect class="z" data-z="antebrazos" x="146" y="154" width="19" height="56" rx="9"/>
+  <path class="z" data-z="lumbares" d="M76 160 L124 160 L122 188 L78 188 Z"/>
+  <path class="z" data-z="gluteos" d="M72 190 L99 190 L99 226 Q80 230 74 214 Z"/><path class="z" data-z="gluteos" d="M128 190 L101 190 L101 226 Q120 230 126 214 Z"/>
+  <rect class="z" data-z="isquios" x="71" y="230" width="27" height="84" rx="13"/><rect class="z" data-z="isquios" x="102" y="230" width="27" height="84" rx="13"/>
+  <rect class="z" data-z="pantorrillas" x="74" y="320" width="22" height="64" rx="11"/><rect class="z" data-z="pantorrillas" x="104" y="320" width="22" height="64" rx="11"/>`;
+let _bmSide = 'frente', _kxZone = null;
+// también reconoce las fichas sin "sub" por su músculo principal (ej. "Glúteo mayor")
+const bmIs = (k, e) => { const z = BM_Z[k]; return z.f(e) || (!!z.k && !e.sub && z.k.test(KX.norm((e.musculos && e.musculos.p || []).join(' ')))); };
+function bmTrained() { // zona → último día que la entrenaste
+  const last = new Map();
+  history.filter(h => !h.pesoOnly).forEach(h => (h.exercises || []).forEach(x => {
+    let e = null; try { e = kxFind(x.name, x.muscle); } catch (err) {}
+    const g = muscleGroupOf(x.muscle || '');
+    Object.entries(BM_Z).forEach(([k, z]) => {
+      const hit = e ? bmIs(k, e) : (z.n === g || (k === 'cuadriceps' && g === 'Piernas'));
+      if (hit) { const d = new Date(h.date); if (!last.has(k) || d > last.get(k)) last.set(k, d); }
+    });
+  }));
+  return last;
+}
+function bmRender() {
+  const box = document.getElementById('kx-map'); if (!box) return;
+  if (profile.mapHidden) { box.innerHTML = `<button class="bm-show" type="button" onclick="bmToggle(false)">🧍 Mostrar el mapa del cuerpo</button>`; return; }
+  const last = bmTrained(), now = dayIndex(new Date());
+  const shapes = (_bmSide === 'frente' ? BM_FRONT : BM_BACK).replace(/class="z" data-z="(\w+)"/g, (m, k) => {
+    const d = last.get(k), hot = d && now - dayIndex(d) <= 7;
+    return `class="z${k === _kxZone ? ' on' : ''}${hot ? ' hot' : ''}" data-z="${k}" role="button" tabindex="0" aria-label="${BM_Z[k].n}"`;
+  });
+  let info;
+  if (_kxZone) {
+    const z = BM_Z[_kxZone], n = KX.lista.filter(e => e.cat !== 'movilidad' && bmIs(_kxZone, e)).length, d = last.get(_kxZone);
+    info = `<span class="bm-k">Tocaste</span><span class="bm-name">${z.n}</span><span class="bm-d">${n} ejercicio${n === 1 ? '' : 's'} abajo</span><span class="bm-d">${d ? 'Lo entrenaste ' + agoText(d) : 'Todavía no lo entrenaste'}</span>`;
+  } else info = `<span class="bm-k">Tocá un músculo</span><span class="bm-d">y te muestro sus ejercicios. Girá con Frente / Espalda.</span>`;
+  box.innerHTML = `<div class="bm"><div class="bm-top"><span class="bm-t">Mapa del cuerpo</span>
+      <span style="display:flex;align-items:center;gap:4px"><span class="bm-seg" role="group" aria-label="Lado"><button type="button" class="${_bmSide === 'frente' ? 'on' : ''}" onclick="bmSide('frente')">Frente</button><button type="button" class="${_bmSide === 'espalda' ? 'on' : ''}" onclick="bmSide('espalda')">Espalda</button></span><button class="bm-hide" type="button" onclick="bmToggle(true)" aria-label="Ocultar el mapa">Ocultar</button></span></div>
+    <div class="bm-body"><svg class="bm-svg" viewBox="0 0 200 400" role="group" aria-label="Silueta ${_bmSide === 'frente' ? 'de frente' : 'de espalda'}">${shapes}</svg><div class="bm-info">${info}</div></div>
+    <div class="bm-leg"><i></i>Más claro: lo entrenaste en los últimos 7 días</div></div>`;
+  box.querySelectorAll('.z').forEach(el => {
+    el.addEventListener('click', () => bmPick(el.dataset.z));
+    el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); bmPick(el.dataset.z); } });
+  });
+}
+window.bmSide = (s) => { _bmSide = s; bmRender(); };
+window.bmToggle = (hide) => { profile.mapHidden = hide; if (currentUser) autoSaveProfile(400); bmRender(); };
+window.bmPick = (k) => { _kxZone = _kxZone === k ? null : k; _kxLibGroup = 'Todos'; _kxLibMax = 60; kxRenderLib(); };
+window.bmClear = () => { _kxZone = null; kxRenderLib(); };
+
 let _kxLibGroup = 'Todos', _kxLibMax = 60;
 const KX_CHIPS = () => ['Todos', ...KX.GRUPOS, 'Movilidad'];
 window.kxOpenLib = (q) => {
@@ -4641,7 +4757,7 @@ window.kxOpenLib = (q) => {
   kxRenderLib();
   if (!KX.cargada()) kxCargar().then(ok => { if (ov.classList.contains('open')) kxRenderLib(); if (!ok) showToast('Sin conexión: por ahora se ven las 78 fichas principales'); });
 };
-window.kxLibGroup = (g) => { _kxLibGroup = g; _kxLibMax = 60; kxRenderLib(); document.querySelector('#kx-lib .kx-scroll').scrollTop = 0; };
+window.kxLibGroup = (g) => { _kxZone = null; _kxLibGroup = g; _kxLibMax = 60; kxRenderLib(); document.querySelector('#kx-lib .kx-scroll').scrollTop = 0; };
 window.kxLibMore = () => { _kxLibMax += 120; kxRenderLib(); };
 const _kxHay = new WeakMap(); // texto de búsqueda por ejercicio (se arma una vez)
 function kxHaystack(e) {
@@ -4651,9 +4767,11 @@ function kxHaystack(e) {
 window.kxRenderLib = () => {
   const q = KX.norm(document.getElementById('kx-q').value);
   document.getElementById('kx-groups').innerHTML = KX_CHIPS().map(g =>
-    `<button class="kx-g ${g === _kxLibGroup ? 'on' : ''}" onclick="kxLibGroup('${g}')">${g === 'Movilidad' ? '🧘 ' : ''}${g}</button>`).join('');
+    `<button class="kx-g ${g === _kxLibGroup && !_kxZone ? 'on' : ''}" onclick="kxLibGroup('${g}')">${g === 'Movilidad' ? '🧘 ' : ''}${g}</button>`).join('');
+  if (_kxZone) document.getElementById('kx-groups').insertAdjacentHTML('afterbegin', `<button class="kx-g zone" onclick="bmClear()" aria-label="Quitar el filtro de ${BM_Z[_kxZone].n}">✕ ${BM_Z[_kxZone].n}</button>`);
+  bmRender();
   const qs = q.split(' ').filter(Boolean);
-  const enGrupo = e => _kxLibGroup === 'Movilidad' ? e.cat === 'movilidad'
+  const enGrupo = e => _kxZone ? e.cat !== 'movilidad' && bmIs(_kxZone, e) : _kxLibGroup === 'Movilidad' ? e.cat === 'movilidad'
     : e.cat !== 'movilidad' && (_kxLibGroup === 'Todos' || e.grupo === _kxLibGroup);
   // Relevancia: 0 = el nombre tiene todas las palabras · 1 = es su músculo principal · 2 = el resto (secundarios, equipo…)
   const rel = e => {
@@ -5192,7 +5310,7 @@ function btSpark(vals, opts = {}) {
   const W = 300, H = opts.h || 56, P = 6;
   if (vals.length < 2) return `<div class="bt-s" style="margin-top:6px">${vals.length ? 'Falta más de un día para ver la línea' : 'Sin datos todavía'}</div>`;
   const mn = Math.min(...vals), mx = Math.max(...vals), rg = mx - mn || 1;
-  const X = i => P + i * (W - 2 * P - 34) / (vals.length - 1), Y = v => H - P - (v - mn) / rg * (H - 2 * P);
+  const X = i => P + i * (W - 2 * P - 48) / (vals.length - 1), Y = v => H - P - (v - mn) / rg * (H - 2 * P);
   const pts = vals.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ');
   const lx = X(vals.length - 1), ly = Y(vals[vals.length - 1]);
   return `<svg class="bt-spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escHtml(opts.label || '')}: de ${opts.fmt ? opts.fmt(vals[0]) : vals[0]} a ${opts.fmt ? opts.fmt(vals[vals.length - 1]) : vals[vals.length - 1]}">
@@ -5245,6 +5363,17 @@ function btStrengthHTML() {
     <div class="bt-card"><div class="bt-s">Peso corporal</div><div class="bt-big">${pNow != null ? fmtKg(pNow) + ' kg' : '—'}</div><div class="bt-s">${pd != null ? (pd > 0 ? '+' : pd < 0 ? '−' : '') + fmtKg(Math.abs(pd)) + ' kg este mes' : pNow != null ? 'sin dato del mes pasado' : 'anotalo en Hoy'}</div>
       ${pe2.length >= 2 ? btSpark(pe2.slice(-12).map(x => x.v), { label: 'Peso corporal', h: 40, color: '#4fc3f7', fmt: v => fmtKg(v) }) : ''}</div>
   </div>`;
+  // v1.42: fuerza por grupo (mismo cálculo, separado por zona)
+  { const Z = ['Pecho', 'Espalda', 'Piernas', 'Hombros', 'Brazos', 'Core'], acc = new Map();
+    const rmZ = (from, to) => { const m = new Map(); history.filter(x => !x.pesoOnly && new Date(x.date) >= from && new Date(x.date) <= to).forEach(x => (x.exercises || []).forEach(e => { const z = kzAreaOf(e.muscle); if (!z) return; const k = z + '|' + getAliases(e.name)[0]; (e.series || []).forEach(q => { const kg = parseFloat(q.kg) || 0, r = parseInt(q.reps) || 0; if (kg > 0 && r > 0) m.set(k, Math.max(m.get(k) || 0, est1RM(kg, r))); }); })); return m; };
+    const za = rmZ(ms, now), zb = rmZ(ps, pe);
+    za.forEach((v, k) => { const p = zb.get(k); if (!(p > 0)) return; const z = k.split('|')[0]; if (!acc.has(z)) acc.set(z, []); acc.get(z).push((v - p) / p); });
+    const pc = z => acc.has(z) ? Math.round(acc.get(z).reduce((x, y) => x + y, 0) / acc.get(z).length * 100) : null;
+    const vals = Z.map(pc), mx = Math.max(5, ...vals.filter(v => v != null).map(Math.abs));
+    if (vals.some(v => v != null)) h += `<div class="bt-card"><div class="bt-h"><span class="bt-t">Fuerza por grupo</span><span class="bt-s">vs mes anterior</span></div>
+      ${Z.map((z, i) => { const v = vals[i]; const w = v == null ? 0 : Math.abs(v) / mx * 50;
+        return `<div class="bt-fg"><span>${z}</span><span class="bt-fg-bar">${v ? `<i style="${v > 0 ? 'left:50%' : 'right:50%'};width:${w}%;background:${v > 0 ? 'var(--green,#22c97a)' : '#ff7070'}"></i>` : ''}</span><b class="${v > 0 ? 'bt-up' : v < 0 ? 'bt-down' : ''}">${v == null ? '—' : (v > 0 ? '+' : '') + v + '%'}</b></div>`; }).join('')}
+      <div class="bt-s" style="margin-top:8px">Compara el mejor 1RM estimado de los mismos ejercicios. "—" = no lo entrenaste en los dos meses.</div></div>`; }
   // los 3 grandes
   const G = [['🏋️', 'Press de banca'], ['🔝', 'Dominadas'], ['🦵', 'Sentadillas']];
   h += `<div class="bt-sec"><span>Los 3 grandes</span><span class="bt-s">últimas 12 sesiones</span></div><div class="bt-g3">`;
