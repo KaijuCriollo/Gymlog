@@ -15,7 +15,7 @@
   <link rel="manifest" href="/Gymlog/manifest.json"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet"/>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -557,6 +557,272 @@ html,body{height:100%;background:#0d0d0d;font-family:'DM Sans',sans-serif;color:
 .wm-nav-btn.primary{background:var(--accent,#E83535);border-color:var(--accent,#E83535);color:#fff}
 .wm-progress-bar{height:3px;background:#2e2e2e;margin-bottom:16px;border-radius:2px}
 .wm-progress-fill{height:100%;background:var(--accent,#E83535);border-radius:2px;transition:width 0.3s}
+
+/* ── v1.37: APARIENCIA — modo Clásico / Modo Kaishu / Sin mascota (clásico o moderno) ──
+   El estilo "moderno" (Modo Kaishu y Sin mascota moderno) cambia los grises por azul marino y usa
+   Chakra Petch en los títulos. Las reglas de abajo se generaron desde el CSS de la app: si se agrega un
+   gris nuevo, sumar su versión azul acá (o usar las variables --bg/--surface/--surface2/--border). */
+body.t-mod{--bg:#0B0D17;--surface:#141829;--surface2:#1A1F35;--border:#2A3150;--text:#EEF0FF;--muted:#A3A9C7;--subtle:#5C6488}
+html:has(body.t-mod),body.t-mod{background:#0B0D17}
+body.t-mod .app-title,body.t-mod .section-title,body.t-mod .routine-selector-label,body.t-mod .filter-label,body.t-mod .kz-title,body.t-mod .modal-title,body.t-mod .summary-title,body.t-mod .mes-title,body.t-mod .guide-title,body.t-mod .wm-title,body.t-mod .start-btn-title,body.t-mod .chart-title,body.t-mod .start-section-label{font-family:'Chakra Petch','DM Sans',sans-serif;letter-spacing:0.2px}
+body.t-mod .app-title .app-title-gym{color:#0B0D17}
+:where(body.t-mod) .auth-screen{background-color:#0B0D17}
+:where(body.t-mod) .auth-box{background:#191F36;border:1px solid #292F4E}
+:where(body.t-mod) .auth-tabs{background:#0C1222}
+:where(body.t-mod) .auth-tab.active{background:#252B49}
+:where(body.t-mod) .auth-label{color:#A3A9C7}
+:where(body.t-mod) .auth-input{border:1px solid #2E3453;color:#EEF0FF;background:#0C1222}
+:where(body.t-mod) .save-status[data-state="error"]{background:#0C1222}
+:where(body.t-mod) .avatar-btn.kaishu{background:#0B0D17}
+:where(body.t-mod) .avatar-btn .kz-new{color:#0C1222}
+:where(body.t-mod) .kz-screen{background:#0B0D17}
+:where(body.t-mod) .kz-top{border-bottom:1px solid #292F4E}
+:where(body.t-mod) .kz-top .kz-back{color:#EEF0FF}
+:where(body.t-mod) .kz-name button{color:#616786}
+:where(body.t-mod) .kz-path{color:#8389A8}
+:where(body.t-mod) .kz-msg{color:#949AB9}
+:where(body.t-mod) .kz-xp-row{color:#8389A8}
+:where(body.t-mod) .kz-xp-bar{background:#1D233D}
+:where(body.t-mod) .kz-next-up{background:#11172A;border:1px solid #252B49;color:#B6BCDB}
+:where(body.t-mod) .kz-sec{color:#616786}
+:where(body.t-mod) .kz-evo{background:#11172A;border:1px solid #252B49}
+:where(body.t-mod) .kz-evo .kz-evo-img{color:#2E3453}
+:where(body.t-mod) .kz-evo-n{color:#D8DEEB}
+:where(body.t-mod) .kz-evo-l{color:#616786}
+:where(body.t-mod) .kz-stats{background:#0F1527;border:1px solid #1E243E}
+:where(body.t-mod) .kz-stat{border-bottom:1px solid #1A2038}
+:where(body.t-mod) .kz-stat-n{color:#D8DEEB}
+:where(body.t-mod) .kz-stat-bar{background:#1D233D}
+:where(body.t-mod) .kz-stat-d{color:#727897}
+:where(body.t-mod) .sum-stats span{background:#181E35;border:1px solid #272D4C}
+:where(body.t-mod) .kz-how{color:#616786;background:#0F1527}
+:where(body.t-mod) .kz-btn{border:1px solid #292F4E;background:#151B30;color:#D8DEEB}
+:where(body.t-mod) .kz-chips button{border:1px solid #292F4E;background:#0C1222;color:#8389A8}
+:where(body.t-mod) .kz-chips button.on{color:#0C1222}
+:where(body.t-mod) .kz-pick-card{background:#11172A;border:2px solid #252B49}
+:where(body.t-mod) .kz-pick-card.sel{background:#12182C}
+:where(body.t-mod) .kz-pick-desc{color:#8389A8}
+:where(body.t-mod) .kz-bubble{background:#E9EFFC;color:#0C1222}
+:where(body.t-mod) .kz-bubble::after{background:#E9EFFC}
+:where(body.t-mod) .sum-xp-lvl{color:#949AB9}
+:where(body.t-mod) .nav{background:#11172A;border-bottom:1px solid #292F4E}
+:where(body.t-mod) .nav-btn{color:#505675}
+:where(body.t-mod) .card{background:#191F36;border:1px solid #292F4E}
+:where(body.t-mod) .ex-muscle{color:#727897}
+:where(body.t-mod) .num-input{border:1px solid #2E3453;background:#0C1222;color:#EEF0FF}
+:where(body.t-mod) .check-btn{border:1.5px solid #3F4564}
+:where(body.t-mod) .add-series-btn{border:1.5px dashed #2E3453;color:#616786}
+:where(body.t-mod) .section-card{background:#191F36;border:1px solid #292F4E}
+:where(body.t-mod) .date-picker-input{border:1px solid #2E3453;color:#EEF0FF;background:#0C1222}
+:where(body.t-mod) .date-today-btn{border:1px solid #3F4564;color:#A5ABCA}
+:where(body.t-mod) .mood-chip{border:1px solid #2E3453;color:#8389A8}
+:where(body.t-mod) .generic-textarea{border:1px solid #2E3453;color:#EEF0FF;background:#0C1222}
+:where(body.t-mod) .routine-selector-label{color:#616786}
+:where(body.t-mod) .routine-card{border:1px solid #292F4E;background:#161A2C;color:#EEF0FF}
+:where(body.t-mod) .routine-card.new .routine-card-play{background:#222845;color:#A5ABCA}
+:where(body.t-mod) .filter-label{color:#616786}
+:where(body.t-mod) .start-section-label{color:#727897}
+:where(body.t-mod) .start-option{background:#1D233D;border:1px solid #292F4E;color:#EEF0FF}
+:where(body.t-mod) .start-option-icon.alt{background:#292F4E;color:#D8DEEB}
+:where(body.t-mod) .start-hint{color:#727897}
+:where(body.t-mod) .start-empty{color:#949AB9;border:1px dashed #2E3453}
+:where(body.t-mod) .hist-actions{border-bottom:1px solid #292F4E}
+:where(body.t-mod) .hist-action{background:#151B30;border:1px solid #2E3453;color:#B6BCDB}
+:where(body.t-mod) .profile-autosave{color:#727897}
+:where(body.t-mod) .profile-link-btn{background:#151B30;border:1px solid #292F4E;color:#D8DEEB}
+:where(body.t-mod) .guide{background:#0B0D17;color:#EEF0FF}
+:where(body.t-mod) .guide-dot{background:#2E3453}
+:where(body.t-mod) .guide-skip{color:#8389A8}
+:where(body.t-mod) .guide-text{color:#B9BFDE}
+:where(body.t-mod) .guide-text b{color:#EEF0FF}
+:where(body.t-mod) .guide-back{border:1px solid #292F4E;color:#A5ABCA}
+:where(body.t-mod) .gm-card{background:#191F36;border:1px solid #292F4E}
+:where(body.t-mod) .gm-box{background:#0C1222;border:1px solid #292F4E}
+:where(body.t-mod) .gm-check{border:2px solid #2E3453;color:#505675}
+:where(body.t-mod) .gm-label{color:#727897}
+:where(body.t-mod) .gm-chip{background:#0C1222;border:1px solid #292F4E;color:#B6BCDB}
+:where(body.t-mod) .gm-mot{background:#0C1222;border:1px solid #252B49}
+:where(body.t-mod) .add-ex-btn{border:1.5px dashed #2E3453;color:#616786}
+:where(body.t-mod) .save-bar{border-top:1px solid #292F4E}
+:where(body.t-mod) .modal{background:#151B30}
+:where(body.t-mod) .field-label{color:#8389A8}
+:where(body.t-mod) .modal-input{border:1px solid #2E3453;color:#EEF0FF;background:#0C1222}
+:where(body.t-mod) .modal-select{border:1px solid #2E3453;color:#EEF0FF;background:#0C1222}
+:where(body.t-mod) .modal-textarea{border:1px solid #2E3453;color:#EEF0FF;background:#0C1222}
+:where(body.t-mod) .btn-cancel{border:1px solid #2E3453;color:#8389A8}
+:where(body.t-mod) .hist-day{background:#191F36;border:1px solid #292F4E}
+:where(body.t-mod) .hist-day-header{background:#202641;border-bottom:1px solid #292F4E}
+:where(body.t-mod) .hist-day-meta{color:#616786}
+:where(body.t-mod) .hist-ex-item{border-bottom:1px solid #252B49}
+:where(body.t-mod) .hist-ex-detail{color:#616786}
+:where(body.t-mod) .stat-box{background:#191F36;border:1px solid #292F4E}
+:where(body.t-mod) .progress-ex-sel{border:1px solid #2E3453;color:#EEF0FF;background:#191F36}
+:where(body.t-mod) .chart-wrap{background:#191F36;border:1px solid #292F4E}
+:where(body.t-mod) .chart-title{color:#616786}
+:where(body.t-mod) .peso-chart-wrap{background:#191F36;border:1px solid #292F4E}
+:where(body.t-mod) .summary-box{background:#151B30;border:1px solid #292F4E}
+:where(body.t-mod) .summary-sub{color:#8389A8}
+:where(body.t-mod) .routine-manage-card{background:#191F36;border:1px solid #292F4E}
+:where(body.t-mod) .routine-manage-header{border-bottom:1px solid #292F4E}
+:where(body.t-mod) .routine-manage-count{color:#616786}
+:where(body.t-mod) .routine-ex-row{border-bottom:1px solid #252B49;color:#D8DEEB}
+:where(body.t-mod) .new-routine-btn{border:1.5px dashed #2E3453;color:#616786}
+:where(body.t-mod) .profile-section{background:#191F36;border:1px solid #292F4E}
+:where(body.t-mod) .profile-label{color:#8389A8}
+:where(body.t-mod) .profile-input{border:1px solid #2E3453;color:#EEF0FF;background:#0C1222}
+:where(body.t-mod) .objetivo-chip{border:1px solid #2E3453;color:#8389A8}
+:where(body.t-mod) .nutri-meal{background:#191F36;border:1px solid #292F4E}
+:where(body.t-mod) .nutri-meal-header{background:#202641;border-bottom:1px solid #292F4E}
+:where(body.t-mod) .nutri-meal-ta{border:1px solid #2E3453;color:#EEF0FF;background:#0C1222}
+:where(body.t-mod) .nutri-date-inp{border:1px solid #2E3453;color:#EEF0FF;background:#191F36}
+:where(body.t-mod) .nutri-today-btn{border:1px solid #2E3453;color:#8389A8}
+:where(body.t-mod) .nutri-hist-item{background:#191F36;border:1px solid #292F4E}
+:where(body.t-mod) .nutri-hist-header{background:#202641;border-bottom:1px solid #292F4E}
+:where(body.t-mod) .filter-pill{border:1px solid #2E3453;background:#191F36;color:#727897}
+:where(body.t-mod) .empty-state{color:#3F4564}
+:where(body.t-mod) .toast{background:#141A2F}
+:where(body.t-mod) .player-card{border:1px solid #292F4E}
+:where(body.t-mod) .player-card-photo{background:#0C1222}
+:where(body.t-mod) .player-card-photo-emoji{background:linear-gradient(180deg,#151B30,#0B0D17)}
+:where(body.t-mod) .player-card-photo-gradient{background:linear-gradient(to top,#0B0D17 0%,#0B0D17 30%,rgba(13,13,13,0.8) 60%,transparent 100%)}
+:where(body.t-mod) .player-stat{background:#151B30;border:1px solid #202641}
+:where(body.t-mod) .player-stat-unit{color:#505675}
+:where(body.t-mod) .player-stat-label{color:#505675}
+:where(body.t-mod) .player-records{background:#11172A}
+:where(body.t-mod) .player-records-title{color:#3F4564}
+:where(body.t-mod) .player-record-name{color:#8389A8}
+:where(body.t-mod) .logro{background:#191F36;border:1px solid #292F4E}
+:where(body.t-mod) .logro-desc{color:#505675}
+:where(body.t-mod) .mes-box{background:#151B30;border:1px solid #292F4E}
+:where(body.t-mod) .mes-sub{color:#616786}
+:where(body.t-mod) .mes-verdict-text{color:#A5ABCA}
+:where(body.t-mod) .mes-record-item{border-bottom:1px solid #252B49}
+:where(body.t-mod) .workout-mode-overlay{background:#0B0D17}
+:where(body.t-mod) .wm-ex-muscle{color:#616786}
+:where(body.t-mod) .kx-ov{background:#0B0D17;color:#EEF0FF}
+:where(body.t-mod) .kx-top{border-bottom:1px solid #1D233D}
+:where(body.t-mod) .kx-back{border:1px solid #2E3453;background:#151B30;color:#D8DEEB}
+:where(body.t-mod) .kx-tabs button{border:1px solid #292F4E;background:#11172A;color:#949AB9}
+:where(body.t-mod) .kx-tabs button.on{background:#12182C}
+:where(body.t-mod) .kx-media{background:#0F1527;border:1px solid #212743;color:#EEF0FF}
+:where(body.t-mod) .kx-loading{color:#727897}
+:where(body.t-mod) .kx-credit{color:#505675}
+:where(body.t-mod) .kx-meta{color:#A5ABCA}
+:where(body.t-mod) .kx-h{color:#8389A8}
+:where(body.t-mod) .kx-chip.s{background:#1D233D;color:#B6BCDB;border:1px solid #2E3453}
+:where(body.t-mod) .kx-legend{color:#616786}
+:where(body.t-mod) .kx-dot.s{background:#3F4564}
+:where(body.t-mod) .kx-list{color:#D8DEEB}
+:where(body.t-mod) .kx-row{background:#11172A;border:1px solid #212743}
+:where(body.t-mod) .kx-mini{background:#0F1527;color:#EEF0FF}
+:where(body.t-mod) .kx-row-sub{color:#8389A8}
+:where(body.t-mod) .kx-foot{color:#3F4564}
+:where(body.t-mod) .kx-search{border:1px solid #292F4E;background:#11172A}
+:where(body.t-mod) .kx-g{border:1px solid #292F4E;background:#11172A;color:#A5ABCA}
+:where(body.t-mod) .kx-count{color:#505675}
+:where(body.t-mod) .kx-empty{color:#727897}
+:where(body.t-mod) .kx-info{border:1px solid #2E3453;background:#151B30;color:#A5ABCA}
+:where(body.t-mod) .kx-nomedia{color:#727897}
+:where(body.t-mod) .kx-more{border:1px dashed #2E3453;color:#A5ABCA}
+:where(body.t-mod) .kx-sheet{background:#0F1527;color:#EEF0FF}
+:where(body.t-mod) .kx-motivo{border:1px solid #292F4E;background:#151B30;color:#EEF0FF}
+:where(body.t-mod) .kx-motivo small{color:#8389A8}
+:where(body.t-mod) .kx-chip-motivo{color:#D8DEEB}
+:where(body.t-mod) .kx-check{color:#C7CDDA}
+:where(body.t-mod) .kx-add-hint{color:#8389A8}
+:where(body.t-mod) .wm-info-box{background:#191F36;border:1px solid #292F4E}
+:where(body.t-mod) .wm-info-label{color:#505675}
+:where(body.t-mod) .wm-serie-row{background:#191F36;border:1px solid #292F4E}
+:where(body.t-mod) .wm-serie-num{color:#505675}
+:where(body.t-mod) .wm-serie-check{border:2px solid #2E3453}
+:where(body.t-mod) .rest-timer-bar{background:#292F4E}
+:where(body.t-mod) .rest-timer-label{color:#505675}
+:where(body.t-mod) .rest-timer-btn{border:1px solid #292F4E;background:#191F36;color:#A5ABCA}
+:where(body.t-mod) .wm-nav-btn{border:1px solid #292F4E;background:#191F36;color:#A5ABCA}
+:where(body.t-mod) .wm-progress-bar{background:#292F4E}
+body.t-mod [style*="background-color:#0d0d0d"]{background-color:#0B0D17!important}
+body.t-mod [style*="background:#0d0d0d"]{background-color:#0B0D17!important}
+body.t-mod [style*="background:#111"]{background-color:#0C1222!important}
+body.t-mod [style*="background:#141414"]{background-color:#0F1527!important}
+body.t-mod [style*="background:#161616"]{background-color:#11172A!important}
+body.t-mod [style*="background:#181b1e"]{background-color:#161A2C!important}
+body.t-mod [style*="background:#1a1a18"]{background-color:#141A2F!important}
+body.t-mod [style*="background:#1a1a1a"]{background-color:#151B30!important}
+body.t-mod [style*="background:#1c1416"]{background-color:#12182C!important}
+body.t-mod [style*="background:#1d1d1d"]{background-color:#181E35!important}
+body.t-mod [style*="background:#1e1e1e"]{background-color:#191F36!important}
+body.t-mod [style*="background:#222"]{background-color:#1D233D!important}
+body.t-mod [style*="background:#23272c"]{background-color:#222845!important}
+body.t-mod [style*="background:#252525"]{background-color:#202641!important}
+body.t-mod [style*="background:#2a2a2a"]{background-color:#252B49!important}
+body.t-mod [style*="background:#2e2e2e"]{background-color:#292F4E!important}
+body.t-mod [style*="background:#333"]{background-color:#2E3453!important}
+body.t-mod [style*="background:#444"]{background-color:#3F4564!important}
+body.t-mod [style*="background:#888"]{background-color:#8389A8!important}
+body.t-mod [style*="background:#aaaaaa"]{background-color:#A5ABCA!important}
+body.t-mod [style*="background:#f1efe9"]{background-color:#E9EFFC!important}
+body.t-mod [style*="border-bottom:1px solid #1f1f1f"]{border-bottom-color:#1A2038!important}
+body.t-mod [style*="border-bottom:1px solid #222"]{border-bottom-color:#1D233D!important}
+body.t-mod [style*="border-bottom:1px solid #2a2a2a"]{border-bottom-color:#252B49!important}
+body.t-mod [style*="border-bottom:1px solid #2e2e2e"]{border-bottom-color:#292F4E!important}
+body.t-mod [style*="border-left:2px solid #333"]{border-left-color:#2E3453!important}
+body.t-mod [style*="border-top:1px solid #2a2a2a"]{border-top-color:#252B49!important}
+body.t-mod [style*="border-top:1px solid #2e2e2e"]{border-top-color:#292F4E!important}
+body.t-mod [style*="border:1.5px dashed #333"]{border-color:#2E3453!important}
+body.t-mod [style*="border:1.5px solid #444"]{border-color:#3F4564!important}
+body.t-mod [style*="border:1px dashed #2e2e2e"]{border-color:#292F4E!important}
+body.t-mod [style*="border:1px dashed #333"]{border-color:#2E3453!important}
+body.t-mod [style*="border:1px solid #232323"]{border-color:#1E243E!important}
+body.t-mod [style*="border:1px solid #252525"]{border-color:#202641!important}
+body.t-mod [style*="border:1px solid #262626"]{border-color:#212743!important}
+body.t-mod [style*="border:1px solid #2a2a2a"]{border-color:#252B49!important}
+body.t-mod [style*="border:1px solid #2c2c2c"]{border-color:#272D4C!important}
+body.t-mod [style*="border:1px solid #2e2e2e"]{border-color:#292F4E!important}
+body.t-mod [style*="border:1px solid #333"]{border-color:#2E3453!important}
+body.t-mod [style*="border:1px solid #444"]{border-color:#3F4564!important}
+body.t-mod [style*="border:2px solid #2a2a2a"]{border-color:#252B49!important}
+body.t-mod [style*="border:2px solid #333"]{border-color:#2E3453!important}
+body.t-mod [style*="border:3px solid #2e2e2e"]{border-color:#292F4E!important}
+body.t-mod [style^="color:#111"],body.t-mod [style*=";color:#111"],body.t-mod [style*="; color:#111"]{color:#0C1222!important}
+body.t-mod [style^="color:#333"],body.t-mod [style*=";color:#333"],body.t-mod [style*="; color:#333"]{color:#2E3453!important}
+body.t-mod [style^="color:#3a3a3a"],body.t-mod [style*=";color:#3a3a3a"],body.t-mod [style*="; color:#3a3a3a"]{color:#353B5A!important}
+body.t-mod [style^="color:#444"],body.t-mod [style*=";color:#444"],body.t-mod [style*="; color:#444"]{color:#3F4564!important}
+body.t-mod [style^="color:#555"],body.t-mod [style*=";color:#555"],body.t-mod [style*="; color:#555"]{color:#505675!important}
+body.t-mod [style^="color:#666"],body.t-mod [style*=";color:#666"],body.t-mod [style*="; color:#666"]{color:#616786!important}
+body.t-mod [style^="color:#777"],body.t-mod [style*=";color:#777"],body.t-mod [style*="; color:#777"]{color:#727897!important}
+body.t-mod [style^="color:#888"],body.t-mod [style*=";color:#888"],body.t-mod [style*="; color:#888"]{color:#8389A8!important}
+body.t-mod [style^="color:#999"],body.t-mod [style*=";color:#999"],body.t-mod [style*="; color:#999"]{color:#949AB9!important}
+body.t-mod [style^="color:#9a9790"],body.t-mod [style*=";color:#9a9790"],body.t-mod [style*="; color:#9a9790"]{color:#A3A9C7!important}
+body.t-mod [style^="color:#aaa"],body.t-mod [style*=";color:#aaa"],body.t-mod [style*="; color:#aaa"]{color:#A5ABCA!important}
+body.t-mod [style^="color:#b9bec4"],body.t-mod [style*=";color:#b9bec4"],body.t-mod [style*="; color:#b9bec4"]{color:#B9BFDE!important}
+body.t-mod [style^="color:#bbb"],body.t-mod [style*=";color:#bbb"],body.t-mod [style*="; color:#bbb"]{color:#B6BCDB!important}
+body.t-mod [style^="color:#ccc"],body.t-mod [style*=";color:#ccc"],body.t-mod [style*="; color:#ccc"]{color:#C7CDDA!important}
+body.t-mod [style^="color:#ddd"],body.t-mod [style*=";color:#ddd"],body.t-mod [style*="; color:#ddd"]{color:#D8DEEB!important}
+body.t-mod [style^="color:#f0ede8"],body.t-mod [style*=";color:#f0ede8"],body.t-mod [style*="; color:#f0ede8"]{color:#EEF0FF!important}
+
+/* ── v1.37: pantalla "¿Cómo querés ver la app?" ── */
+.mode-screen{display:none;position:fixed;inset:0;z-index:99995;background:var(--bg,#0d0d0d);color:var(--text,#f0ede8);font-family:'DM Sans',sans-serif;flex-direction:column;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);overflow-y:auto}
+.mode-screen.open{display:flex}
+.mode-step{font-size:13px;color:var(--muted,#9a9790);font-weight:600}
+.mode-h{font-size:24px;font-weight:700;margin:2px 0 0;letter-spacing:-0.3px}
+.mode-sub{font-size:14px;color:var(--muted,#9a9790);line-height:1.4}
+.mode-card{display:flex;gap:12px;align-items:center;border-radius:18px;padding:12px;background:var(--surface,#161616);border:1px solid var(--border,#2e2e2e);cursor:pointer;text-align:left;color:inherit;font-family:inherit;width:100%}
+.mode-card.on{border:2px solid var(--accent,#E83535);padding:11px}
+.mode-prev{width:84px;height:118px;flex-shrink:0;border-radius:12px;overflow:hidden;border:1px solid #2e2e2e;display:flex;flex-direction:column;gap:5px;padding:7px;box-sizing:border-box;align-items:stretch}
+.mode-prev img{height:52px;object-fit:contain;align-self:center}
+.mode-prev i{display:block;height:7px;border-radius:3px}
+.mode-txt{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+.mode-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px;font-weight:700}
+.mode-radio{width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:2px solid #444;flex-shrink:0}
+.mode-card.on .mode-radio{border:7px solid var(--accent,#E83535)}
+.mode-d{font-size:13px;color:var(--muted,#9a9790);line-height:1.35}
+.mode-seg{display:none;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg,#0d0d0d);border:1px solid var(--border,#2e2e2e);border-radius:10px;padding:3px;margin-top:4px}
+.mode-card.on .mode-seg{display:grid}
+.mode-seg button{height:32px;border:0;border-radius:8px;background:none;color:var(--muted,#9a9790);font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
+.mode-seg button.on{background:var(--border,#2e2e2e);color:var(--text,#f0ede8);font-weight:700}
+.mode-go{margin-top:auto;height:54px;border:0;border-radius:16px;background:var(--accent,#E83535);color:var(--on-accent,#fff);font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;flex-shrink:0}
+.mode-cancel{background:none;border:0;color:var(--muted,#9a9790);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;padding:8px;flex-shrink:0}
+.guide-slide.off{display:none}
 </style>
   <script>
     if ('serviceWorker' in navigator) {
@@ -1048,14 +1314,12 @@ html,body{height:100%;background:#0d0d0d;font-family:'DM Sans',sans-serif;color:
                 <div id="comidas-toggle-dot" style="position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#888;transition:transform 0.15s"></div>
               </div>
             </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #2a2a2a">
+            <div onclick="openModeScreen(false)" role="button" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #2a2a2a;cursor:pointer">
               <div>
-                <div style="font-size:13px;color:#ddd;font-weight:600">Mostrar a mi Kaishu</div>
-                <div style="font-size:11px;color:#555;margin-top:2px">La mascota del círculo de arriba, los festejos de récords, el resumen al terminar y el minijuego. Si la apagás, tu progreso sigue sumando</div>
+                <div style="font-size:13px;color:#ddd;font-weight:600">🎨 Cómo ver la app</div>
+                <div id="mode-current" style="font-size:11px;color:#555;margin-top:2px">Clásico</div>
               </div>
-              <div id="kaishu-toggle" onclick="toggleKaishu()" style="flex-shrink:0;width:44px;height:26px;border-radius:20px;background:#333;position:relative;cursor:pointer;transition:background 0.15s">
-                <div id="kaishu-toggle-dot" style="position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#888;transition:transform 0.15s"></div>
-              </div>
+              <div style="color:#888;font-size:20px;line-height:1">›</div>
             </div>
           </div>
         </div>
@@ -1064,7 +1328,7 @@ html,body{height:100%;background:#0d0d0d;font-family:'DM Sans',sans-serif;color:
         <button class="profile-link-btn" onclick="openGuide(0)">📖 Ver la guía de la app</button>
         <button class="profile-link-btn" onclick="exportData()">⬇️ Exportar mis datos (JSON)</button>
         <button onclick="doLogout()" style="width:100%;margin-top:10px;padding:12px;background:none;border:1px solid #2e2e2e;border-radius:var(--radius-sm);color:#666;font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer">Cerrar sesión</button>
-        <div style="text-align:center;font-size:10px;color:#444;font-family:'DM Mono',monospace;letter-spacing:1px;margin-top:14px">KaishuGymLog v1.36</div>
+        <div style="text-align:center;font-size:10px;color:#444;font-family:'DM Mono',monospace;letter-spacing:1px;margin-top:14px">KaishuGymLog v1.37</div>
       </div>
 
       <!-- MIS RUTINAS -->
@@ -1281,6 +1545,29 @@ html,body{height:100%;background:#0d0d0d;font-family:'DM Sans',sans-serif;color:
 </div>
 
 
+<!-- v1.37: ¿CÓMO QUERÉS VER LA APP? (paso 1 al crear la cuenta; después desde Perfil) -->
+<div class="mode-screen" id="mode-screen" role="dialog" aria-modal="true" aria-label="Cómo ver la app">
+  <div class="mode-step" id="mode-step">¡Cuenta creada! · Paso 1 de 3</div>
+  <div class="mode-h">¿Cómo querés ver la app?</div>
+  <div class="mode-sub" id="mode-sub">Tus datos son los mismos en los tres. Después lo cambiás en Perfil → Cómo ver la app.</div>
+  <button type="button" class="mode-card" data-mode="clasico" onclick="modePick('clasico')">
+    <div class="mode-prev" style="background:rgb(13,13,13)"><img class="mode-egg" alt=""><i style="background:var(--accent,#E83535)"></i><i style="background:rgb(46,46,46);width:70%"></i><i style="background:rgb(46,46,46);width:85%"></i></div>
+    <div class="mode-txt"><div class="mode-t">Clásico<span class="mode-radio"></span></div><div class="mode-d">Tus números primero. Tu Kaishu te acompaña, crece con cada entreno y festeja tus récords.</div></div>
+  </button>
+  <button type="button" class="mode-card" data-mode="kaishu" onclick="modePick('kaishu')">
+    <div class="mode-prev" style="background:#0B0D17;border-color:#2A3150"><img class="mode-egg" alt="" style="height:64px"><i style="background:#F5C542"></i><i style="background:#2A3150;width:70%"></i></div>
+    <div class="mode-txt"><div class="mode-t"><span style="font-family:'Chakra Petch','DM Sans',sans-serif">Modo Kaishu</span><span class="mode-radio"></span></div><div class="mode-d">Estilo moderno, con tu Kaishu en primer plano: XP, niveles y evoluciones.</div></div>
+  </button>
+  <div class="mode-card" data-mode="sin" onclick="modePick('sin')" role="button" tabindex="0">
+    <div class="mode-prev" style="background:rgb(13,13,13)"><i style="background:rgb(85,85,85)"></i><i style="background:rgb(46,46,46);width:70%"></i><i style="background:rgb(46,46,46);width:85%"></i><i style="background:rgb(46,46,46);width:55%"></i><i style="background:rgb(46,46,46);width:75%"></i></div>
+    <div class="mode-txt"><div class="mode-t">Sin mascota<span class="mode-radio"></span></div><div class="mode-d">Solo entrenos, récords y progreso, sin Kaishu ni XP. Elegí el estilo:</div>
+      <div class="mode-seg" role="group" aria-label="Estilo"><button type="button" data-style="clasico" onclick="event.stopPropagation();modeStyle('clasico')">Clásico</button><button type="button" data-style="moderno" onclick="event.stopPropagation();modeStyle('moderno')">Moderno</button></div>
+    </div>
+  </div>
+  <button type="button" class="mode-go" onclick="modeConfirm()">Continuar</button>
+  <button type="button" class="mode-cancel" id="mode-cancel" onclick="modeCancel()">Cancelar</button>
+</div>
+
 <!-- v1.20: GUÍA DE BIENVENIDA (se muestra una vez; se repite desde Perfil → Ver la guía) -->
 <div class="guide" id="guide" role="dialog" aria-modal="true" aria-label="Guía de la app">
   <div class="guide-top">
@@ -1405,7 +1692,7 @@ html,body{height:100%;background:#0d0d0d;font-family:'DM Sans',sans-serif;color:
         <div class="guide-text">Tocá <b>🔄</b> en el ejercicio (o <b>🔄 Reemplazar</b> en Pantalla completa), decí qué pasa y elegí una alternativa: toma su lugar en la sesión de hoy con las mismas series. Si querés, tildás para cambiarlo también en la rutina.</div>
       </div>
 
-      <div class="guide-slide">
+      <div class="guide-slide" id="guide-kz-slide">
         <div class="guide-visual">
           <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
             <div id="guide-kz-eggs" style="display:flex;gap:18px;align-items:flex-end;justify-content:center;min-height:100px;font-size:56px">🥚</div>
@@ -2982,11 +3269,12 @@ onAuthStateChanged(auth, async (user) => {
     // Check for unsaved draft from previous session
     const draft = loadDraft();
     if (draft) setTimeout(() => offerRestoreDraft(draft), 800);
-    setTimeout(maybeShowGuide, 600);
+    setTimeout(maybeShowOnboarding, 600);
   } else {
     currentUser = null;
     exercises = []; history = []; nutricion = []; routines = [];
     profile = { nickname:'', objetivo:'', avatarUrl:'' };
+    document.body.classList.remove('t-mod');
     sessionPlan = []; sessionPlanActive = false; activeRoutineId = null; currentMood = null;
     _dataReady = false; _serverData = false;
     document.getElementById('auth-screen').style.display = 'flex';
@@ -3399,6 +3687,7 @@ function updateQuickPesoLast() {
 function renderAll() {
   // Apply accent color and profile settings immediately on load
   if (profile.accentColor) applyAccent(profile.accentColor);
+  applyAppMode();
   applyChartColor(profile.chartColor || profile.accentColor || '#E24B4A');
   restoreSessionPlanState();
   renderFilters(); renderExercises(); renderMoods(); renderSessionPlannerBar(); renderRoutinePillsSelector(); renderRoutines(); renderProgressPhotos(); applyComidasVisibility();
@@ -7115,6 +7404,77 @@ function recordLineHTML(rec) {
     + '</div>';
 }
 
+
+/* ── v1.37: CÓMO VER LA APP ──
+   profile.appMode: 'clasico' (con Kaishu, estilo clásico) · 'kaishu' (Modo Kaishu: con Kaishu, estilo
+   moderno) · 'sin' (sin mascota; profile.appStyle 'clasico' o 'moderno'). profile.kaishuOff se sigue
+   guardando (true solo en 'sin') para que todo lo que ya chequeaba kzOff() siga igual.
+   Se elige apenas se crea la cuenta (paso 1 → camino del Kaishu → guía) y después desde Perfil.
+   Cuentas viejas: se les muestra una vez como novedad (profile.modeAsked), con su opción actual marcada. */
+const MODE_NAMES = { clasico: 'Clásico', kaishu: 'Modo Kaishu', sin: 'Sin mascota' };
+function appModeOf() { return profile.appMode || (profile.kaishuOff ? 'sin' : 'clasico'); }
+function appThemeOf() {
+  const m = appModeOf();
+  return m === 'kaishu' ? 'moderno' : m === 'sin' ? (profile.appStyle === 'moderno' ? 'moderno' : 'clasico') : 'clasico';
+}
+function applyAppMode() {
+  document.body.classList.toggle('t-mod', appThemeOf() === 'moderno');
+  const m = appModeOf(), el = document.getElementById('mode-current');
+  if (el) el.textContent = MODE_NAMES[m] + (m === 'sin' ? ' · estilo ' + (profile.appStyle === 'moderno' ? 'moderno' : 'clásico') : '');
+}
+let _modeSel = 'clasico', _modeStyleSel = 'clasico', _modeOnboarding = false;
+function renderModeScreen() {
+  document.querySelectorAll('#mode-screen .mode-card').forEach(c => c.classList.toggle('on', c.dataset.mode === _modeSel));
+  document.querySelectorAll('#mode-screen .mode-seg button').forEach(b => b.classList.toggle('on', b.dataset.style === _modeStyleSel));
+}
+window.openModeScreen = (onboarding) => {
+  _modeOnboarding = !!onboarding;
+  _modeSel = appModeOf(); _modeStyleSel = profile.appStyle === 'moderno' ? 'moderno' : 'clasico';
+  const isNew = onboarding && !history.length && !(profile.guideVersion || 0);
+  document.getElementById('mode-step').textContent = !onboarding ? 'Perfil' : isNew ? '¡Cuenta creada! · Paso 1 de 3' : 'Novedad';
+  document.getElementById('mode-sub').textContent = onboarding && !isNew
+    ? 'Ahora podés elegir cómo se ve la app. Tus datos no cambian y lo podés cambiar cuando quieras en Perfil.'
+    : 'Tus datos son los mismos en los tres. Después lo cambiás en Perfil → Cómo ver la app.';
+  document.getElementById('mode-cancel').style.display = onboarding ? 'none' : '';
+  const path = (profile.kaishu && KZ[profile.kaishu.path]) ? profile.kaishu.path : 'mecha';
+  let src = ''; try { src = kzImg(path, profile.kaishu ? kzStageFor(path, (kaishuStateRaw() || {}).level || 0) : 0); } catch (e) { src = kzImg(path, 0); }
+  document.querySelectorAll('#mode-screen .mode-egg').forEach(im => { im.src = src; });
+  renderModeScreen();
+  document.getElementById('mode-screen').classList.add('open');
+};
+// nivel real aunque la mascota esté apagada (solo para el dibujito del selector)
+function kaishuStateRaw() { const was = profile.kaishuOff; profile.kaishuOff = false; try { return kaishuState(); } finally { profile.kaishuOff = was; } }
+window.modePick = (m) => { _modeSel = m; renderModeScreen(); };
+window.modeStyle = (st) => { _modeSel = 'sin'; _modeStyleSel = st; renderModeScreen(); };
+window.modeCancel = () => { document.getElementById('mode-screen').classList.remove('open'); };
+window.modeConfirm = () => {
+  const before = appModeOf();
+  profile.appMode = _modeSel;
+  profile.appStyle = _modeSel === 'sin' ? _modeStyleSel : (profile.appStyle || 'clasico');
+  profile.kaishuOff = _modeSel === 'sin';
+  profile.modeAsked = true;
+  document.getElementById('mode-screen').classList.remove('open');
+  applyAppMode();
+  renderKaishuHeader();
+  if (currentUser) saveProfileDB().catch(() => {});
+  if (_modeOnboarding) {
+    // paso 2: elegir el camino del Kaishu (si hay mascota y todavía no eligió) · paso 3: la guía
+    if (!kzOff() && !profile.kaishu) { _onbGuideAfterKaishu = true; openKaishu(); }
+    else setTimeout(maybeShowGuide, 300);
+  } else if (before !== _modeSel || _modeSel === 'sin') {
+    showToast('🎨 ' + MODE_NAMES[_modeSel] + (_modeSel === 'sin' ? ' · estilo ' + (_modeStyleSel === 'moderno' ? 'moderno' : 'clásico') : '') + (before !== 'sin' && _modeSel === 'sin' ? ' — tu progreso del Kaishu sigue sumando' : ''));
+  }
+};
+let _onbGuideAfterKaishu = false;
+function maybeShowOnboarding() {
+  if (!currentUser) return;
+  let askedLocal = false;
+  try { askedLocal = localStorage.getItem('kaishu_mode_' + currentUser.uid) === '1'; } catch (e) {}
+  if (profile.modeAsked || profile.appMode || askedLocal) { maybeShowGuide(); return; }
+  try { localStorage.setItem('kaishu_mode_' + currentUser.uid, '1'); } catch (e) {}
+  openModeScreen(true);
+}
+
 /* ── GUÍA DE BIENVENIDA (v1.20) ──
    Shown once per account (profile.guideVersion, mirrored in localStorage so it doesn't
    flash again offline) and replayable from Perfil → "Ver la guía de la app". Bump
@@ -7122,7 +7482,7 @@ function recordLineHTML(rec) {
 const GUIDE_VERSION = 2; // v1.31: biblioteca, reemplazar y Kaishu (quien ya vio la v1 arranca en las novedades)
 let _guideIdx = 0;
 const GUIDE_SEEN_KEY = () => 'kaishu_guide_v' + GUIDE_VERSION + '_' + (currentUser?.uid || 'anon');
-function guideSlidesCount() { return document.querySelectorAll('#guide-track .guide-slide').length; }
+function guideSlidesCount() { return document.querySelectorAll('#guide-track .guide-slide:not(.off)').length; }
 function renderGuide() {
   const n = guideSlidesCount();
   const track = document.getElementById('guide-track');
@@ -7152,6 +7512,7 @@ window.openGuide = (start) => {
     const eg = document.getElementById('guide-kz-eggs');
     if (eg && !eg.dataset.done) { eg.innerHTML = ['sombra', 'mecha', 'espina'].map(p => kzStageFigure(p, 0, 92, 90)).join(''); eg.dataset.done = '1'; }
   } catch (err) { console.warn('guía: dibujos', err); }
+  const kzs = document.getElementById('guide-kz-slide'); if (kzs) kzs.classList.toggle('off', kzOff()); // v1.37: sin mascota no ve la pantalla del Kaishu
   _guideIdx = Math.max(0, Math.min(guideSlidesCount() - 1, start || 0));
   g.classList.add('open');
   renderGuide();
@@ -7171,13 +7532,14 @@ window.closeGuide = () => {
   }
 };
 function maybeShowGuide() {
+  const kzs = document.getElementById('guide-kz-slide'); if (kzs) kzs.classList.toggle('off', kzOff());
   let seenLocal = false;
   try { seenLocal = localStorage.getItem(GUIDE_SEEN_KEY()) === '1'; } catch (e) {}
   if (seenLocal || (profile.guideVersion || 0) >= GUIDE_VERSION) return;
   // Ya vio una guía anterior → solo las novedades (arranca en la primera pantalla marcada data-news)
   let sawOld = (profile.guideVersion || 0) >= 1;
   try { sawOld = sawOld || localStorage.getItem('kaishu_guide_v1_' + (currentUser?.uid || 'anon')) === '1'; } catch (e) {}
-  const slides = [...document.querySelectorAll('#guide-track .guide-slide')];
+  const slides = [...document.querySelectorAll('#guide-track .guide-slide:not(.off)')];
   const news = slides.findIndex(x => x.dataset.news);
   openGuide(sawOld && news > 0 ? news : 0);
 }
@@ -7981,6 +8343,7 @@ function applyKaishuToggle() {
 }
 window.toggleKaishu = () => {
   profile.kaishuOff = !kzOff();
+  profile.appMode = profile.kaishuOff ? 'sin' : (profile.appMode === 'sin' ? 'clasico' : (profile.appMode || 'clasico')); applyAppMode();
   renderKaishuHeader();
   autoSaveProfile(300);
   showToast(profile.kaishuOff ? 'Kaishu oculto — tu progreso sigue sumando' : '🥚 ¡Volvió tu Kaishu!');
@@ -7992,6 +8355,7 @@ window.openKaishu = () => {
   renderKaishu(true);
 };
 window.closeKaishu = () => {
+  if (_onbGuideAfterKaishu) { _onbGuideAfterKaishu = false; setTimeout(maybeShowGuide, 400); }
   document.getElementById('kz-screen').style.display = 'none';
   clearTimeout(_kzZapTimer);
   kzLiveStop();
