@@ -871,6 +871,41 @@ body.home-idle-on #save-bar{display:none!important}
 #home-more{margin:10px 12px 0;text-align:center}
 #home-more button{background:none;border:none;color:var(--muted,#9a9790);font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;padding:8px;text-decoration:underline;text-underline-offset:3px}
 body.t-mod .hd-kz-name,body.t-mod .hd-week-t{font-family:'Chakra Petch','DM Sans',sans-serif}
+
+/* ── v1.39: PANTALLA DEL KAISHU (diseño del Modo Kaishu, en los dos modos con mascota) ── */
+.kz-hero{position:relative;background:var(--surface,#161616);border:1px solid var(--border,#2e2e2e);border-radius:20px;overflow:hidden;padding-top:8px}
+.kz-hero .kz-stage{margin-top:6px}
+.kz-badge{position:absolute;top:12px;left:12px;z-index:3;font-size:12px;font-weight:700;color:var(--accent,#E83535);border:1px solid var(--accent,#E83535);border-radius:8px;padding:3px 8px;background:var(--surface,#161616)}
+.kz-lvbadge{position:absolute;top:10px;right:10px;z-index:3;width:54px;height:54px;border-radius:14px;background:var(--accent,#E83535);color:var(--on-accent,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.kz-lvbadge small{font-size:10px;font-weight:700}.kz-lvbadge b{font-size:22px;font-weight:800;font-family:'DM Mono',monospace}
+.kz-hero-foot{border-top:1px solid var(--border,#2e2e2e);padding:10px 14px 12px;display:flex;flex-direction:column;gap:6px;background:var(--bg,#0d0d0d)}
+.kz-hero-foot .kz-xp{margin:0}
+.kz-hero-msg{font-size:13px;color:var(--muted,#9a9790);text-align:center}
+.kz-unlock{display:flex;align-items:center;gap:12px;margin-top:10px;background:var(--surface,#161616);border:1px dashed var(--accent,#E83535);border-radius:16px;padding:10px 14px}
+.kz-unlock .kz-fig img{filter:brightness(0);opacity:.6}
+.kz-unlock-ic{width:48px;height:52px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:26px}
+.kz-unlock-t{font-size:15px;font-weight:700;color:var(--text,#f0ede8)}
+.kz-unlock-s{font-size:12px;color:var(--muted,#9a9790);margin-top:2px;line-height:1.35}
+.kz-card{background:var(--surface,#161616);border:1px solid var(--border,#2e2e2e);border-radius:20px;padding:14px;margin-top:12px}
+.kz-card-top{display:flex;justify-content:space-between;align-items:baseline}
+.kz-card-h{font-size:14px;font-weight:700;color:var(--muted,#9a9790);letter-spacing:.4px}
+.kz-card-p{font-size:20px;font-weight:800;color:var(--accent,#E83535)}
+.kz-radar{display:block;margin:4px auto 0;width:100%;max-width:360px;height:auto}
+.kz-rows{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.kz-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted,#9a9790)}
+.kz-row i{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.kz-row b{color:var(--text,#f0ede8);font-weight:700}
+.kz-road{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.kz-road-line{position:absolute;left:10%;right:10%;top:31px;height:3px;background:var(--border,#2e2e2e)}
+.kz-road-line i{display:block;height:100%;background:var(--accent,#E83535)}
+.kz-node{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;background:none;border:0;padding:0;color:inherit;font-family:inherit}
+.kz-node-box{width:62px;height:62px;border-radius:16px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:var(--surface,#161616);border:1px solid var(--border,#2e2e2e);overflow:hidden;font-size:22px}
+.kz-node.cur .kz-node-box{border:2px solid var(--accent,#E83535);background:var(--surface2,#1e1e1e)}
+.kz-node.lock .kz-node-box{border-style:dashed;background:var(--bg,#0d0d0d)}
+.kz-node-n{font-size:12px;font-weight:700;color:var(--text,#f0ede8)}
+.kz-node-l{font-size:11px;color:var(--muted,#9a9790);text-align:center;line-height:1.2}
+body.t-mod .kz-card-h,body.t-mod .kz-card-p,body.t-mod .kz-unlock-t,body.t-mod .kz-sec,body.t-mod .kz-name,body.t-mod .kz-lvbadge b{font-family:'Chakra Petch','DM Sans',sans-serif}
+body.t-mod .kz-card-h,body.t-mod .kz-sec{text-transform:uppercase}
 </style>
   <script>
     if ('serviceWorker' in navigator) {
@@ -1379,7 +1414,7 @@ body.t-mod .hd-kz-name,body.t-mod .hd-week-t{font-family:'Chakra Petch','DM Sans
         <button class="profile-link-btn" onclick="openGuide(0)">📖 Ver la guía de la app</button>
         <button class="profile-link-btn" onclick="exportData()">⬇️ Exportar mis datos (JSON)</button>
         <button onclick="doLogout()" style="width:100%;margin-top:10px;padding:12px;background:none;border:1px solid #2e2e2e;border-radius:var(--radius-sm);color:#666;font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer">Cerrar sesión</button>
-        <div style="text-align:center;font-size:10px;color:#444;font-family:'DM Mono',monospace;letter-spacing:1px;margin-top:14px">KaishuGymLog v1.38</div>
+        <div style="text-align:center;font-size:10px;color:#444;font-family:'DM Mono',monospace;letter-spacing:1px;margin-top:14px">KaishuGymLog v1.39</div>
       </div>
 
       <!-- MIS RUTINAS -->
@@ -4980,15 +5015,15 @@ function updateHomeDash() {
         <span class="hd-sub">${escHtml(K.label)} · ${escHtml(kzEvoOf(st.level).n)}</span>
         <span class="hd-bar"><i style="width:${pct}%"></i></span>
         <span class="hd-sub">${st.xp.toLocaleString('es-AR')} / ${st.to.toLocaleString('es-AR')} XP · te faltan ${(st.to - st.xp).toLocaleString('es-AR')}</span>
-        ${next ? `<span class="hd-next">${next}</span>` : ''}</span></button>`;
+        ${next && appModeOf() !== 'kaishu' ? `<span class="hd-next">${next}</span>` : ''}</span></button>`;
     } else if (!kzOff()) {
       hero = `<button type="button" class="hd-card hd-kz" onclick="openKaishu()"><span class="hd-kz-fig" style="font-size:64px;align-items:center">🥚</span>
         <span class="hd-kz-txt"><span class="hd-kz-name">Elegí tu Kaishu</span><span class="hd-sub">Una mascota que crece con cada entreno: Sombra, Mecha o Espina.</span><span class="hd-next" style="color:var(--accent,#E83535);font-weight:700">Elegir camino ›</span></span></button>`;
     } else {
-      const sk = homeGoalStreak(), lr = homeLastRecord();
+      const wk0 = homeWeek(), nw = wk0.set.size, n0 = new Date(), ms0 = new Date(n0.getFullYear(), n0.getMonth(), 1), rm = recordsInRange(ms0, n0).length;
       hero = `<div class="hd-pair">
-        <div class="hd-card hd-tile"><span class="hd-sub">Objetivo cumplido</span><b>${sk} ${sk === 1 ? 'semana' : 'semanas'}</b><span class="hd-sub">${sk ? 'seguidas con 3 días o más' : 'llegá a 3 días esta semana'}</span></div>
-        <div class="hd-card hd-tile"><span class="hd-sub">Último récord</span>${lr ? `<b style="color:var(--accent,#E83535);font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(lr.rec.value)}</b><span class="hd-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(lr.rec.name)} · ${agoText(lr.date)}</span>` : '<b>—</b><span class="hd-sub">todavía sin récords</span>'}</div>
+        <div class="hd-card hd-tile"><span class="hd-sub">Entrenos semana</span><b>${nw}</b><span class="hd-sub">objetivo ${HOME_GOAL} días</span></div>
+        <div class="hd-card hd-tile"><span class="hd-sub">Récords del mes</span><b style="color:var(--accent,#E83535)">${rm}</b><span class="hd-sub">en ${n0.toLocaleDateString('es-AR', { month: 'long' })}</span></div>
       </div>`;
     }
     // la semana
@@ -5001,10 +5036,17 @@ function updateHomeDash() {
     const now = new Date(), ms = new Date(now.getFullYear(), now.getMonth(), 1);
     const mDays = countTrainingDays(history.filter(h => new Date(h.date) >= ms));
     const mRecs = recordsInRange(ms, now).length;
-    const third = st ? ['Poder', String(KZ_STATS.reduce((a, x) => a + st.stats[x.k], 0))] : ['Volumen semana', homeWeekVolume()];
-    kp.innerHTML = `<div class="hd-kpi"><span>Entrenos del mes</span><b>${mDays}</b></div>`
-      + `<div class="hd-kpi"><span>Récords del mes</span><b style="color:var(--accent,#E83535)">${mRecs}</b></div>`
-      + `<div class="hd-kpi"><span>${third[0]}</span><b>${third[1]}</b></div>`;
+    if (kzOff()) { // sin mascota: los récords del mes ya están arriba
+      const sk = homeGoalStreak();
+      kp.innerHTML = `<div class="hd-kpi"><span>Entrenos del mes</span><b>${mDays}</b></div>`
+        + `<div class="hd-kpi"><span>Volumen semana</span><b>${homeWeekVolume()}</b></div>`
+        + `<div class="hd-kpi"><span>Semanas seguidas</span><b>${sk}</b></div>`;
+    } else {
+      const third = st ? ['Poder', String(KZ_STATS.reduce((a, x) => a + st.stats[x.k], 0))] : ['Volumen semana', homeWeekVolume()];
+      kp.innerHTML = `<div class="hd-kpi"><span>Entrenos del mes</span><b>${mDays}</b></div>`
+        + `<div class="hd-kpi"><span>Récords del mes</span><b style="color:var(--accent,#E83535)">${mRecs}</b></div>`
+        + `<div class="hd-kpi"><span>${third[0]}</span><b>${third[1]}</b></div>`;
+    }
     // el botón sugiere la rutina que hace más que no hacés
     const sg = homeSuggestion(), su = document.getElementById('start-btn-sub');
     if (sg && su) su.textContent = 'Te toca ' + sg.r.name + (sg.d ? ' · ' + agoText(sg.d) : '');
@@ -8718,14 +8760,28 @@ function renderKaishu(celebrate) {
     ? `🔓 <b>Nivel ${nextUnlock}:</b> ${K.txt[nextUnlock].replace(/¡|!/g, '')} · te faltan ${kzXpFor(nextUnlock) - st.xp} XP`
     : (nextEvo ? `🔒 <b>Nivel ${nextEvo.lv}: ${nextEvo.n}</b> — <i>en desarrollo</i> (el dibujo todavía no está). Tu experiencia se sigue sumando.`
                : `👑 Llegaste a la última forma. ¡Leyenda!`);
+  const evoNow = kzEvoOf(st.level);
+  // próximo desbloqueo: el próximo dibujo; si no hay, la próxima evolución (en desarrollo)
+  let unlock = '';
+  if (_kzPreview == null) {
+    if (nextUnlock != null) unlock = `<div class="kz-unlock">${kzStageFigure(st.path, nextUnlock, 52, 52)}<div><div class="kz-unlock-t">Nivel ${nextUnlock} · ${escHtml(K.txt[nextUnlock].replace(/¡|!/g, '').split(/[,.]/)[0])}</div><div class="kz-unlock-s">Te faltan ${(kzXpFor(nextUnlock) - st.xp).toLocaleString('es-AR')} XP</div></div></div>`;
+    else if (nextEvo) unlock = `<div class="kz-unlock"><span class="kz-unlock-ic">🔒</span><div><div class="kz-unlock-t">Nivel ${nextEvo.lv} · ${escHtml(nextEvo.n)}</div><div class="kz-unlock-s">En desarrollo: el dibujo todavía no está. Tu experiencia se sigue sumando.</div></div></div>`;
+    else unlock = `<div class="kz-unlock"><span class="kz-unlock-ic">👑</span><div><div class="kz-unlock-t">Última forma</div><div class="kz-unlock-s">¡Leyenda!</div></div></div>`;
+  }
+  const lastLv = KZ_EVOS[KZ_EVOS.length - 1].lv;
+  const linePct = Math.min(100, Math.round(KZ_EVOS.reduce((acc, e, i) => st.level >= e.lv ? i : acc, 0) / (KZ_EVOS.length - 1) * 100));
   body.innerHTML = `
-    ${kzStageHTML(st.path, shown, { id: 'kz-stage', next: nextStage })}
-    <div class="kz-lvl">${_kzPreview != null ? 'Etapa del nivel ' + shown : 'Nivel ' + st.level}</div>
-    <div class="kz-msg">${K.txt[shown]}</div>
-    ${_kzPreview != null ? `<div class="kz-banner">👁 Vista previa — tu nivel real es ${st.level}</div>` : `
-    <div class="kz-xp"><div class="kz-xp-row"><span>${st.xp} XP</span><span>Nivel ${st.level + 1}: ${st.to} XP</span></div>
-      <div class="kz-xp-bar"><div class="kz-xp-fill" style="width:${pct}%"></div></div></div>
-    <div class="kz-next-up">${nextTxt}</div>`}
+    <div class="kz-hero">
+      <span class="kz-badge">${escHtml(K.label)} · ${escHtml(kzEvoOf(shown).n)}</span>
+      <span class="kz-lvbadge"><small>NV</small><b>${_kzPreview != null ? shown : st.level}</b></span>
+      ${kzStageHTML(st.path, shown, { id: 'kz-stage', next: nextStage })}
+      <div class="kz-hero-foot">
+        ${_kzPreview != null ? `<div class="kz-hero-msg">${K.txt[shown]}</div><div class="kz-banner">👁 Vista previa — tu nivel real es ${st.level}</div>` : `
+        <div class="kz-xp"><div class="kz-xp-row"><span>${st.xp.toLocaleString('es-AR')} XP</span><span>Nivel ${st.level + 1}: ${st.to.toLocaleString('es-AR')} XP</span></div>
+          <div class="kz-xp-bar"><div class="kz-xp-fill" style="width:${pct}%"></div></div></div>`}
+      </div>
+    </div>
+    ${unlock}
     <div class="kz-prev ${_kzPreview != null ? 'on' : ''}" id="kz-prev">
       <div class="kz-chips">${STG.map(x => `<button class="${x === shown ? 'on' : ''}" onclick="kzPreview(${x})">${x}</button>`).join('')}</div>
       ${shown < STG[STG.length - 1] ? `<button class="kz-btn main" onclick="kzPreviewUp()">⬆ Subir de nivel (vista previa)</button>` : ''}
@@ -8735,14 +8791,15 @@ function renderKaishu(celebrate) {
     ${(() => { const since = new Date(profile.kaishu.startedAt); const n = countTrainingDays(history.filter(h => !h.pesoOnly && new Date(h.date) < since));
       return n && _kzPreview == null ? `<button class="kz-btn" onclick="kzCountPast()">📜 Sumar mis ${n} días de entreno anteriores</button>` : ''; })()}
     ${kzStatsHTML(st)}
-    <div class="kz-sec">EVOLUCIONES</div>
-    <div class="kz-evos">${KZ_EVOS.map((e, i) => {
+    <div class="kz-sec">CAMINO DE EVOLUCIÓN</div>
+    <div class="kz-road"><div class="kz-road-line"><i style="width:${linePct}%"></i></div>${KZ_EVOS.map((e, i) => {
       const until = KZ_EVOS[i + 1] ? KZ_EVOS[i + 1].lv : 999;
       const drawn = STG.filter(x => x >= e.lv && x < until);
-      const reached = st.level >= e.lv, cur = kzEvoOf(st.level) === e;
-      if (!drawn.length) return `<div class="kz-evo ${reached ? 'on' : ''}"><div class="kz-evo-img">${reached ? '✅' : '🔒'}</div><div class="kz-evo-n">${e.n}</div><div class="kz-evo-l">${reached ? '¡Alcanzado!' : 'Nivel ' + e.lv}<br>En desarrollo</div></div>`;
+      const reached = st.level >= e.lv, cur = evoNow === e;
+      const lbl = cur ? 'Ahora' : reached ? '¡Alcanzado!' : 'Nv ' + e.lv;
+      if (!drawn.length) return `<div class="kz-node ${reached ? '' : 'lock'}"><span class="kz-node-box">${reached ? '✅' : '🔒'}</span><span class="kz-node-n">${e.n === 'Forma Kaishu' ? 'Kaishu' : e.n}</span><span class="kz-node-l">${lbl}${reached ? '' : '<br>en desarrollo'}</span></div>`;
       const stg = reached ? drawn.filter(x => x <= st.level).pop() : drawn[0];
-      return `<div class="kz-evo ${cur ? 'on' : ''}" onclick="kzPreview(${stg})" style="cursor:pointer"><div class="kz-evo-img">${kzStageFigure(st.path, stg, 54, 58, reached ? '' : 'filter:brightness(0);opacity:.55')}</div><div class="kz-evo-n">${e.n}</div><div class="kz-evo-l">${reached ? (cur ? 'Ahora' : '¡Alcanzado!') : 'Nivel ' + e.lv}</div></div>`;
+      return `<button type="button" class="kz-node ${cur ? 'cur' : ''}" onclick="kzPreview(${stg})"><span class="kz-node-box">${kzStageFigure(st.path, stg, 50, 54, reached ? '' : 'filter:brightness(0);opacity:.55')}</span><span class="kz-node-n">${e.n === 'Forma Kaishu' ? 'Kaishu' : e.n}</span><span class="kz-node-l">${lbl}</span></button>`;
     }).join('')}</div>
     <div class="kz-sec">CÓMO CRECE</div>
     <div class="kz-how">+10 XP por cada día que entrenás · +5 por cada récord · +10 por cada semana con 3 días o más.<br>
@@ -8764,16 +8821,30 @@ function renderKaishu(celebrate) {
 
 function kzStatsHTML(st) {
   const total = KZ_STATS.reduce((a, s) => a + st.stats[s.k], 0);
-  return `<div class="kz-sec">ESTADÍSTICAS <span class="kz-power">⚡ Poder ${total}</span></div>
-    <div class="kz-stats">${KZ_STATS.map(s => {
-      const v = st.stats[s.k], n = st.counts[s.src], nx = kzStatNext(s, v);
-      const unit = (c, short) => ((short && s.us) || s.u)[c === 1 ? 0 : 1];
-      return `<div class="kz-stat">
-        <div class="kz-stat-top"><span class="kz-stat-n">${s.icon} ${s.n}</span><span class="kz-stat-v" style="color:${s.col}">${v}</span></div>
-        <div class="kz-stat-bar"><div style="width:${Math.max(2, v / 99 * 100)}%;background:${s.col}"></div></div>
-        <div class="kz-stat-d">${n.toLocaleString('es-AR')} ${unit(n)}${nx != null ? ` · +1 con ${nx - n} ${unit(nx - n, true)} más` : ' · ¡al máximo!'}</div>
-      </div>`;
-    }).join('')}</div>`;
+  // v1.39: pentágono (escala 0–99, el máximo de cada estadística) + una línea por estadística
+  const cx = 190, cy = 122, R = 84, ang = i => (-90 + i * 72) * Math.PI / 180;
+  const pt = (i, r) => [cx + r * Math.cos(ang(i)), cy + r * Math.sin(ang(i))];
+  const poly = r => KZ_STATS.map((_, i) => pt(i, r).map(v => v.toFixed(1)).join(',')).join(' ');
+  const vals = KZ_STATS.map((s, i) => pt(i, Math.max(4, st.stats[s.k] / 99 * R)).map(v => v.toFixed(1)).join(',')).join(' ');
+  const labels = KZ_STATS.map((s, i) => {
+    const [x, y] = pt(i, R + 16), anchor = Math.abs(x - cx) < 8 ? 'middle' : x > cx ? 'start' : 'end';
+    const dy = i === 0 ? -4 : (i === 2 || i === 3) ? 14 : 0;
+    return `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}" class="kz-rl">${s.n} <tspan class="kz-rv">${st.stats[s.k]}</tspan></text>`;
+  }).join('');
+  const rows = KZ_STATS.map(s => {
+    const v = st.stats[s.k], n = st.counts[s.src], nx = kzStatNext(s, v);
+    const unit = (c, short) => ((short && s.us) || s.u)[c === 1 ? 0 : 1];
+    return `<div class="kz-row"><i style="background:${s.col}"></i><span><b>${s.icon} ${s.n}</b> · ${n.toLocaleString('es-AR')} ${unit(n)}${nx != null ? ` · +1 con ${nx - n} ${unit(nx - n, true)} más` : ' · ¡al máximo!'}</span></div>`;
+  }).join('');
+  return `<div class="kz-card"><div class="kz-card-top"><span class="kz-card-h">Estadísticas</span><span class="kz-card-p">⚡ Poder ${total}</span></div>
+    <svg class="kz-radar" viewBox="0 0 380 238" role="img" aria-label="${KZ_STATS.map(s => s.n + ' ' + st.stats[s.k]).join(', ')}, sobre 99">
+      <style>.kz-rl{font:500 12px 'DM Sans',sans-serif;fill:var(--text,#f0ede8)}.kz-rv{font-weight:700;font-family:'DM Mono',monospace}body.t-mod .kz-rv{font-family:'Chakra Petch',sans-serif}</style>
+      ${[1, 2 / 3, 1 / 3].map(f => `<polygon points="${poly(R * f)}" fill="none" stroke="var(--border,#2e2e2e)" stroke-width="1"/>`).join('')}
+      ${KZ_STATS.map((_, i) => { const [x, y] = pt(i, R); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--border,#2e2e2e)" stroke-width="1"/>`; }).join('')}
+      <polygon points="${vals}" fill="var(--red-light,rgba(232,53,53,.18))" stroke="var(--accent,#E83535)" stroke-width="2" stroke-linejoin="round"/>
+      ${labels}
+    </svg>
+    <div class="kz-rows">${rows}</div></div>`;
 }
 
 // The current Kaishu drawing cropped to its content, at a given height (px)
