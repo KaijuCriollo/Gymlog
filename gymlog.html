@@ -1035,6 +1035,70 @@ body.t-mod #workout-mode-overlay .wm-title,body.t-mod #workout-mode-overlay .wm-
 .bt-fg-bar i{position:absolute;top:0;bottom:0;border-radius:3px}
 .bt-fg b{text-align:right;font-family:'DM Mono',monospace;font-weight:500}
 body.t-mod .bm-t,body.t-mod .bm-name{font-family:'Chakra Petch','DM Sans',sans-serif}
+
+/* ── v1.43: BARRA DE ABAJO (Inicio · Progreso · Entrenar · Coach · Perfil), ENTRENAR, AJUSTES, PERFIL liviano ── */
+.nav{order:3;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:var(--surface,#131316);border-top:1px solid var(--border,#2e2e2e);border-bottom:none;padding:6px 4px calc(env(safe-area-inset-bottom,0px) + 6px);flex-shrink:0;position:relative;z-index:5}
+.nav-btn{font-size:11px;color:var(--muted,#8a8780);padding:6px 0 2px;min-height:48px;justify-content:flex-end}
+.nav-btn svg{width:22px;height:22px}
+.nav-btn.active::after{display:none}
+.nav-main{color:var(--text,#f0ede8)!important;font-weight:700}
+.nav-main-ic{width:54px;height:54px;border-radius:50%;background:var(--accent,#E83535);display:flex;align-items:center;justify-content:center;margin-top:-30px;margin-bottom:2px;border:4px solid var(--bg,#0d0d0d);box-sizing:border-box}
+.nav-main-ic svg{stroke:var(--on-accent,#fff)!important;width:24px;height:24px;stroke-width:2.2}
+.nav-main.active .nav-main-ic{box-shadow:0 0 0 2px var(--text,#f0ede8)}
+body.t-mod .nav-main-ic{border-radius:16px;transform:rotate(45deg);width:50px;height:50px;margin-top:-28px;margin-bottom:6px}
+body.t-mod .nav-main-ic svg{transform:rotate(-45deg)}
+.save-bar{bottom:calc(66px + env(safe-area-inset-bottom,0px))!important;padding-bottom:10px!important}
+.prog-sub{display:none;position:sticky;top:0;z-index:4;gap:4px;margin:0;padding:8px 12px;background:var(--bg,#0d0d0d);border-bottom:1px solid var(--border,#2e2e2e)}
+.prog-sub.on{display:flex}
+.prog-sub button{flex:1;height:34px;border:1px solid var(--border,#2e2e2e);border-radius:10px;background:var(--surface,#161616);color:var(--muted,#9a9790);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+.prog-sub button.on{background:var(--text,#f0ede8);color:var(--bg,#0d0d0d);border-color:var(--text,#f0ede8)}
+.tab-top{display:flex;align-items:center;gap:8px;padding:16px 12px 10px}
+.tab-h{margin:0;flex:1;font-size:24px;font-weight:700;color:var(--text,#f0ede8);letter-spacing:-.3px}
+.top-btn{height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--border,#2e2e2e);background:var(--surface,#161616);color:var(--text,#f0ede8);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.top-btn.ic{width:40px;padding:0;color:var(--muted,#9a9790);font-size:18px}
+body.t-mod .tab-h{font-family:'Chakra Petch','DM Sans',sans-serif;text-transform:uppercase;font-size:22px}
+.ent-go{width:100%;display:flex;align-items:center;gap:14px;border:0;border-radius:18px;padding:16px 18px;background:var(--accent,#E83535);color:var(--on-accent,#fff);cursor:pointer;font-family:inherit;text-align:left}
+.ent-go-ic{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.ent-go b{display:block;font-size:19px}.ent-go span.s{display:block;font-size:13px;opacity:.9;margin-top:2px}
+body.t-mod .ent-go b{font-family:'Chakra Petch','DM Sans',sans-serif;text-transform:uppercase}
+.ent-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 12px 0}
+.ent-quick button{text-align:left;padding:12px;border-radius:14px;border:1px solid var(--border,#2e2e2e);background:var(--surface,#161616);color:var(--text,#f0ede8);font-family:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.ent-quick b{font-size:14px}.ent-quick span{font-size:12px;color:var(--muted,#9a9790);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ent-rh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.ent-rh span{font-size:15px;font-weight:700}
+.ent-rh button{background:none;border:0;color:var(--accent,#E83535);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+body.t-mod .ent-rh span{font-family:'Chakra Petch','DM Sans',sans-serif;text-transform:uppercase}
+.rt-card{background:var(--surface,#161616);border:1px solid var(--border,#2e2e2e);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.rt-head{display:flex;align-items:center;gap:12px;padding:10px 12px}
+.rt-play{width:38px;height:38px;border-radius:50%;border:0;background:var(--accent,#E83535);color:var(--on-accent,#fff);font-size:14px;cursor:pointer;flex-shrink:0}
+.rt-play.on{background:var(--red-light);color:var(--accent,#E83535);border:1px solid var(--accent,#E83535)}
+.rt-txt{flex:1;min-width:0}.rt-name{font-size:14px;font-weight:700}.rt-meta{font-size:12px;color:var(--muted,#9a9790)}
+.rt-edit{padding:7px 10px;border-radius:10px;border:1px solid var(--border,#2e2e2e);background:none;color:var(--muted,#9a9790);font-size:13px;font-family:inherit;cursor:pointer}
+.rt-body{border-top:1px solid var(--border,#2e2e2e);padding:8px 12px 10px}
+.rt-actions{display:flex;gap:8px;margin-bottom:6px}
+.rt-actions button{padding:6px 10px;border-radius:9px;border:1px solid var(--border,#2e2e2e);background:none;color:var(--muted,#9a9790);font-size:12px;font-family:inherit;cursor:pointer}
+.ent-lib{width:calc(100% - 24px);margin:6px 12px 0;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--border,#2e2e2e);background:var(--surface,#161616);color:var(--text,#f0ede8);font-family:inherit;cursor:pointer;text-align:left}
+.ent-lib-ic{font-size:28px}.ent-lib-t{flex:1;display:flex;flex-direction:column;gap:2px}.ent-lib-t b{font-size:14px}.ent-lib-t span{font-size:12px;color:var(--muted,#9a9790)}.ent-lib-go{color:var(--muted,#9a9790);font-size:20px}
+.aj-screen{display:none;position:fixed;inset:0;z-index:9990;background:var(--bg,#0d0d0d);color:var(--text,#f0ede8);flex-direction:column;max-width:480px;margin:0 auto}
+.aj-screen.open{display:flex}
+.aj-top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 14px) 12px 10px;border-bottom:1px solid var(--border,#2e2e2e)}
+.aj-body{flex:1;overflow-y:auto;padding:6px 12px calc(env(safe-area-inset-bottom,0px) + 28px)}
+.aj-h{font-size:12px;font-weight:700;color:var(--muted,#9a9790);letter-spacing:.5px;margin:16px 4px 6px}
+.aj-card{background:var(--surface,#161616);border:1px solid var(--border,#2e2e2e);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.aj-card .profile-field{margin:0}
+.aj-screen .profile-field{margin-bottom:8px}
+.aj-links{padding:0}
+.aj-links button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px;background:none;border:0;border-top:1px solid var(--border,#2e2e2e);color:var(--text,#f0ede8);font-size:14px;font-family:inherit;cursor:pointer;text-align:left}
+.aj-links button:first-child{border-top:0}.aj-links button span{color:var(--muted,#9a9790)}
+.aj-logout{width:100%;margin-top:14px;height:48px;border-radius:14px;border:1px solid rgba(255,112,112,.35);background:none;color:#ff7070;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
+.aj-ver{text-align:center;font-size:11px;color:var(--muted,#9a9790);font-family:'DM Mono',monospace;margin-top:10px}
+body.t-mod .aj-h{font-family:'Chakra Petch','DM Sans',sans-serif}
+#perfil-photos{margin:12px 12px 0}
+.pp-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pp-t{aspect-ratio:3/4;border-radius:12px;border:1px solid var(--border,#2e2e2e);background:var(--surface,#161616) center/cover no-repeat;display:flex;align-items:flex-end;justify-content:center;padding:0 0 6px;cursor:pointer;font-family:inherit}
+.pp-t span{font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);text-transform:capitalize}
+.pp-add{border-style:dashed}.pp-add span{color:var(--muted,#9a9790);text-shadow:none}
+body.t-mod .pp-row~*,body.t-mod #perfil-photos .ent-rh span{font-family:'Chakra Petch','DM Sans',sans-serif}
 </style>
   <script>
     if ('serviceWorker' in navigator) {
@@ -1134,39 +1198,36 @@ body.t-mod .bm-t,body.t-mod .bm-name{font-family:'Chakra Petch','DM Sans',sans-s
     <div id="offline-banner" style="display:none;padding:3px 16px 6px;font-size:11px;color:#f0a04b;font-weight:600">📡 Sin conexión — los cambios se guardarán cuando vuelva internet</div>
   </div>
 
-  <nav class="nav">
+  <nav class="nav" aria-label="Secciones">
     <button class="nav-btn active" data-tab="registro" onclick="switchTab('registro',this)">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="12" y1="9" x2="12" y2="15"/></svg>
-      Hoy
-    </button>
-
-    <button class="nav-btn" data-tab="historial" onclick="switchTab('historial',this)">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-      Historial
-    </button>
-    <button class="nav-btn" data-tab="cierres" onclick="switchTab('cierres',this)">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      Cierres
+      <svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>
+      <span>Inicio</span>
     </button>
     <button class="nav-btn" data-tab="progreso" onclick="switchTab('progreso',this)">
-      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      Progreso
+      <svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+      <span id="nav-prog-label">Progreso</span>
+    </button>
+    <button class="nav-btn nav-main" data-tab="entrenar" onclick="switchTab('entrenar',this)" aria-label="Entrenar">
+      <span class="nav-main-ic"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3.5 9v6"/><path d="M20.5 9v6"/><path d="M6.5 12h11"/></svg></span>
+      <span>Entrenar</span>
     </button>
     <button class="nav-btn" data-tab="coach" onclick="switchTab('coach',this)">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-      Coach
+      <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+      <span>Coach</span>
     </button>
     <button class="nav-btn" data-tab="perfil" onclick="switchTab('perfil',this)">
-      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      Perfil
-    </button>
-    <button class="nav-btn" data-tab="comidas" id="nav-comidas" style="display:none" onclick="switchTab('comidas',this)">
-      <svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>
-      Comidas
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      <span>Perfil</span>
     </button>
   </nav>
 
   <div class="content">
+    <div class="prog-sub" id="prog-sub" role="tablist" aria-label="Progreso">
+      <button type="button" data-sub="progreso" onclick="switchTab('progreso')">Resumen</button>
+      <button type="button" data-sub="historial" onclick="switchTab('historial')">Historial</button>
+      <button type="button" data-sub="cierres" onclick="switchTab('cierres')">Cierres</button>
+      <button type="button" data-sub="comidas" id="nav-comidas" style="display:none" onclick="switchTab('comidas')">Comidas</button>
+    </div>
 
     <!-- HOY -->
     <div id="tab-registro" class="tab active">
@@ -1373,6 +1434,7 @@ body.t-mod .bm-t,body.t-mod .bm-name{font-family:'Chakra Petch','DM Sans',sans-s
 
     <!-- PERFIL -->
     <div id="tab-perfil" class="tab">
+      <div class="tab-top"><h1 class="tab-h">Perfil</h1><button type="button" class="top-btn" onclick="openEditProfile()">Editar</button><button type="button" class="top-btn ic" onclick="openAjustes()" aria-label="Ajustes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 
       <!-- PLAYER CARD FIFA STYLE -->
       <div class="player-card" id="player-card">
@@ -1435,30 +1497,49 @@ body.t-mod .bm-t,body.t-mod .bm-name{font-family:'Chakra Petch','DM Sans',sans-s
         </div>
       </div>
 
-      <!-- CONFIG -->
-      <div class="profile-section" style="margin-top:14px">
-        <div style="font-size:11px;font-weight:700;color:#666;letter-spacing:0.5px;margin-bottom:12px">⚙️ CONFIGURACIÓN</div>
+
+      <div id="perfil-photos"></div>
         <input type="file" id="avatar-file-input" accept="image/*" style="display:none" onchange="handleAvatarChange(this)"/>
+      <div style="height:20px"></div>
+    </div>
+
+    <!-- v1.43: ENTRENAR (botón del medio) -->
+    <div id="tab-entrenar" class="tab">
+      <div class="tab-top"><h1 class="tab-h">Entrenar</h1><button type="button" class="top-btn ic" onclick="openAjustes()" aria-label="Ajustes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+      <div id="ent-start" style="margin:0 12px"></div>
+      <div class="ent-quick">
+        <button type="button" onclick="startPickExercises()"><b>Ejercicios sueltos</b><span>Armá la sesión de hoy</span></button>
+        <button type="button" onclick="repeatLastSession()"><b>Repetir el último</b><span id="ent-last">—</span></button>
+      </div>
+      <!-- MIS RUTINAS -->
+      <div id="routines-section" style="margin:14px 12px 0">
+        <div class="ent-rh"><span>Mis rutinas</span><button type="button" onclick="openNewRoutineModal()">+ Nueva rutina</button></div>
+        <div id="routines-list"></div>
+      </div>
+      <button type="button" class="ent-lib" onclick="kxOpenLib()"><span class="ent-lib-ic">🧍</span><span class="ent-lib-t"><b>Biblioteca y mapa del cuerpo</b><span>Más de 800 ejercicios · tocá un músculo y elegí</span></span><span class="ent-lib-go">›</span></button>
+      <div style="height:24px"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- v1.43: AJUSTES (engranaje) -->
+<div class="aj-screen" id="ajustes-screen" role="dialog" aria-modal="true" aria-label="Ajustes">
+  <div class="aj-top"><button type="button" class="top-btn ic" onclick="closeAjustes()" aria-label="Volver">←</button><h1 class="tab-h">Ajustes</h1></div>
+  <div class="aj-body">
+    <div class="aj-h">APARIENCIA</div>
+    <div class="aj-card">
+            <div onclick="openModeScreen(false)" role="button" style="display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer">
+              <div>
+                <div style="font-size:13px;color:#ddd;font-weight:600">🎨 Cómo ver la app</div>
+                <div id="mode-current" style="font-size:11px;color:#555;margin-top:2px">Clásico</div>
+              </div>
+              <div style="color:#888;font-size:20px;line-height:1">›</div>
+            </div>
+    </div>
+    <div class="aj-card">
         <div class="profile-field">
-          <div class="profile-label">Apodo</div>
-          <input class="profile-input" type="text" id="profile-nickname" placeholder="Ej: Kaishu" oninput="profileTextChanged()" onblur="profileTextCommit()"/>
-        </div>
-        <div class="profile-field">
-          <div class="profile-label">Frase motivacional</div>
-          <input class="profile-input" type="text" id="profile-frase" placeholder="Ej: Sin excusas, solo resultados" oninput="profileTextChanged()" onblur="profileTextCommit()"/>
-        </div>
-        <div class="profile-field">
-          <div class="profile-label">Objetivo actual</div>
-          <div class="objetivo-chips" id="objetivo-chips">
-            <button class="objetivo-chip" onclick="selectObjetivo('Déficit calórico',this)">🔥 Déficit</button>
-            <button class="objetivo-chip" onclick="selectObjetivo('Volumen muscular',this)">💪 Volumen</button>
-            <button class="objetivo-chip" onclick="selectObjetivo('Mantenimiento',this)">⚖️ Mantenimiento</button>
-            <button class="objetivo-chip" onclick="selectObjetivo('Fuerza máxima',this)">🏆 Fuerza</button>
-            <button class="objetivo-chip" onclick="selectObjetivo('Resistencia',this)">🏃 Resistencia</button>
-          </div>
-        </div>
-        <div class="profile-field">
-          <div class="profile-label">🎨 Personalización</div>
+          
           <div style="font-size:11px;color:#666;margin:-2px 0 8px">Color de la app</div>
           <div id="color-palette" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:4px">
             <div class="color-swatch" data-color="#E83535" style="background:#E83535" onclick="selectAccent('#E83535',this)"></div>
@@ -1498,8 +1579,9 @@ body.t-mod .bm-t,body.t-mod .bm-name{font-family:'Chakra Petch','DM Sans',sans-s
             <div class="color-swatch chart-color-swatch" data-color="#118ab2" style="background:#118ab2" onclick="selectChartColor('#118ab2',this)"></div>
           </div>
         </div>
+    </div>
         <div class="profile-field">
-          <div class="profile-label">🔔 Recordatorios de entrenamiento</div>
+          <div class="aj-h">RECORDATORIOS</div>
           <div style="background:#1e1e1e;border:1px solid #2e2e2e;border-radius:12px;padding:12px 14px">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
               <div style="font-size:13px;color:#ddd;font-weight:600">Avisarme si hace días que no entreno un músculo</div>
@@ -1522,44 +1604,55 @@ body.t-mod .bm-t,body.t-mod .bm-name{font-family:'Chakra Petch','DM Sans',sans-s
           </div>
         </div>
         <div class="profile-field">
-          <div class="profile-label">⚙️ Opcionales</div>
+          <div class="aj-h">OPCIONALES</div>
           <div style="background:#1e1e1e;border:1px solid #2e2e2e;border-radius:12px;padding:12px 14px">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
               <div>
                 <div style="font-size:13px;color:#ddd;font-weight:600">Anotar comidas</div>
-                <div style="font-size:11px;color:#555;margin-top:2px">Suma la pestaña “Comidas” al menú, después de Perfil</div>
+                <div style="font-size:11px;color:#555;margin-top:2px">Suma “Comidas” dentro de Progreso</div>
               </div>
               <div id="comidas-toggle" onclick="toggleComidas()" style="flex-shrink:0;width:44px;height:26px;border-radius:20px;background:#333;position:relative;cursor:pointer;transition:background 0.15s">
                 <div id="comidas-toggle-dot" style="position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#888;transition:transform 0.15s"></div>
               </div>
             </div>
-            <div onclick="openModeScreen(false)" role="button" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #2a2a2a;cursor:pointer">
-              <div>
-                <div style="font-size:13px;color:#ddd;font-weight:600">🎨 Cómo ver la app</div>
-                <div id="mode-current" style="font-size:11px;color:#555;margin-top:2px">Clásico</div>
-              </div>
-              <div style="color:#888;font-size:20px;line-height:1">›</div>
-            </div>
           </div>
         </div>
-        <div class="profile-autosave" id="profile-autosave">Los cambios se guardan solos</div>
-        <button class="profile-link-btn" onclick="kxOpenLib()">📚 Biblioteca de ejercicios</button>
-        <button class="profile-link-btn" onclick="openGuide(0)">📖 Ver la guía de la app</button>
-        <button class="profile-link-btn" onclick="exportData()">⬇️ Exportar mis datos (JSON)</button>
-        <button onclick="doLogout()" style="width:100%;margin-top:10px;padding:12px;background:none;border:1px solid #2e2e2e;border-radius:var(--radius-sm);color:#666;font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer">Cerrar sesión</button>
-        <div style="text-align:center;font-size:10px;color:#444;font-family:'DM Mono',monospace;letter-spacing:1px;margin-top:14px">KaishuGymLog v1.42</div>
-      </div>
-
-      <!-- MIS RUTINAS -->
-      <div class="profile-section" id="routines-section" style="margin-top:14px">
-        <div style="font-size:11px;font-weight:700;color:#666;letter-spacing:0.5px;margin-bottom:12px">🗂 MIS RUTINAS</div>
-        <div id="routines-list"></div>
-        <button class="new-routine-btn" onclick="openNewRoutineModal()">+ Nueva rutina</button>
-      </div>
-
-      <div style="height:20px"></div>
+    <div class="aj-h">AYUDA Y DATOS</div>
+    <div class="aj-card aj-links">
+      <button type="button" onclick="closeAjustes();openGuide(0)">📖 Ver la guía de la app <span>›</span></button>
+      <button type="button" onclick="exportData()">⬇️ Exportar mis datos (JSON) <span>›</span></button>
     </div>
+    <button type="button" class="aj-logout" onclick="doLogout()">Cerrar sesión</button>
+    <div class="profile-autosave" id="profile-autosave">Los cambios se guardan solos</div>
+    <div class="aj-ver">KaishuGymLog v1.43</div>
+  </div>
+</div>
 
+<!-- v1.43: EDITAR PERFIL (hoja) -->
+<div class="modal-overlay" id="modal-edit-profile">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div class="modal-title" style="margin:0">Editar perfil</div><button type="button" class="top-btn" onclick="closeModal('modal-edit-profile')">Listo</button></div>
+    <button type="button" class="top-btn" style="margin-bottom:12px" onclick="document.getElementById('avatar-file-input').click()">📷 Cambiar foto</button>
+        <div class="profile-field">
+          <div class="profile-label">Apodo</div>
+          <input class="profile-input" type="text" id="profile-nickname" placeholder="Ej: Kaishu" oninput="profileTextChanged()" onblur="profileTextCommit()"/>
+        </div>
+        <div class="profile-field">
+          <div class="profile-label">Frase motivacional</div>
+          <input class="profile-input" type="text" id="profile-frase" placeholder="Ej: Sin excusas, solo resultados" oninput="profileTextChanged()" onblur="profileTextCommit()"/>
+        </div>
+        <div class="profile-field">
+          <div class="profile-label">Objetivo actual</div>
+          <div class="objetivo-chips" id="objetivo-chips">
+            <button class="objetivo-chip" onclick="selectObjetivo('Déficit calórico',this)">🔥 Déficit</button>
+            <button class="objetivo-chip" onclick="selectObjetivo('Volumen muscular',this)">💪 Volumen</button>
+            <button class="objetivo-chip" onclick="selectObjetivo('Mantenimiento',this)">⚖️ Mantenimiento</button>
+            <button class="objetivo-chip" onclick="selectObjetivo('Fuerza máxima',this)">🏆 Fuerza</button>
+            <button class="objetivo-chip" onclick="selectObjetivo('Resistencia',this)">🏃 Resistencia</button>
+          </div>
+        </div>
+    <div style="font-size:12px;color:#666;text-align:center;margin-top:6px">Los cambios se guardan solos</div>
   </div>
 </div>
 
@@ -1768,7 +1861,7 @@ body.t-mod .bm-t,body.t-mod .bm-name{font-family:'Chakra Petch','DM Sans',sans-s
 <div class="mode-screen" id="mode-screen" role="dialog" aria-modal="true" aria-label="Cómo ver la app">
   <div class="mode-step" id="mode-step">¡Cuenta creada! · Paso 1 de 3</div>
   <div class="mode-h">¿Cómo querés ver la app?</div>
-  <div class="mode-sub" id="mode-sub">Tus datos son los mismos en los tres. Después lo cambiás en Perfil → Cómo ver la app.</div>
+  <div class="mode-sub" id="mode-sub">Tus datos son los mismos en los tres. Después lo cambiás en Ajustes (⚙️).</div>
   <button type="button" class="mode-card" data-mode="clasico" onclick="modePick('clasico')">
     <div class="mode-prev" style="background:rgb(13,13,13)"><img class="mode-egg" alt=""><i style="background:var(--accent,#E83535)"></i><i style="background:rgb(46,46,46);width:70%"></i><i style="background:rgb(46,46,46);width:85%"></i></div>
     <div class="mode-txt"><div class="mode-t">Clásico<span class="mode-radio"></span></div><div class="mode-d">Tus números primero. Tu Kaishu te acompaña, crece con cada entreno y festeja tus récords.</div></div>
@@ -1833,7 +1926,7 @@ body.t-mod .bm-t,body.t-mod .bm-name{font-family:'Chakra Petch','DM Sans',sans-s
           </div>
         </div>
         <div class="guide-title">Rutinas y entreno guiado</div>
-        <div class="guide-text">Armá tus días en <b>Perfil → Mis rutinas</b> y arrancalos con un toque desde <b>Hoy</b>. Con <b>Empezar entreno</b> también elegís ejercicios sueltos, y después podés pasar a <b>Pantalla completa</b>, con timer de descanso y un minijuego 🎮.</div>
+        <div class="guide-text">Armá tus días en <b>Entrenar → Mis rutinas</b> (el botón del medio, abajo) y arrancalos con un toque. Con <b>Empezar entreno</b> también elegís ejercicios sueltos, y después podés pasar a <b>Pantalla completa</b>, con timer de descanso y un minijuego 🎮.</div>
       </div>
 
       <div class="guide-slide">
@@ -1893,7 +1986,7 @@ body.t-mod .bm-t,body.t-mod .bm-name{font-family:'Chakra Petch','DM Sans',sans-s
           </div>
         </div>
         <div class="guide-title">Biblioteca de ejercicios<span class="guide-new">NUEVO</span></div>
-        <div class="guide-text">Más de <b>800 ejercicios</b> con foto o dibujo animado: qué músculos trabajan, cómo se hacen y con qué reemplazarlos. Tocá la <b>i</b> en un ejercicio de Hoy, <b>📖 Cómo se hace</b> en Pantalla completa, o abrila desde <b>Perfil → 📚 Biblioteca</b>. Una vez cargada, anda sin señal.</div>
+        <div class="guide-text">Más de <b>800 ejercicios</b> con foto o dibujo animado: qué músculos trabajan, cómo se hacen y con qué reemplazarlos. Tocá la <b>i</b> en un ejercicio de Hoy, <b>📖 Cómo se hace</b> en Pantalla completa, o abrila desde <b>Entrenar → Biblioteca</b>. Una vez cargada, anda sin señal.</div>
       </div>
 
       <div class="guide-slide">
@@ -3917,6 +4010,13 @@ function renderAll() {
 
 /* ── TABS ── */
 window.switchTab = (tab, btn) => {
+  // v1.43: Historial, Cierres y Comidas viven dentro de Progreso; la barra marca Progreso
+  const navKey = ['historial', 'cierres', 'comidas'].includes(tab) ? 'progreso' : tab;
+  btn = document.querySelector('.nav .nav-btn[data-tab="' + navKey + '"]');
+  { const sub = document.getElementById('prog-sub'); if (sub) { sub.classList.toggle('on', navKey === 'progreso'); sub.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.sub === tab)); } }
+  if (tab === 'entrenar') setTimeout(renderEntrenar, 0);
+  if (tab === 'perfil') setTimeout(renderPerfilPhotos, 0);
+  { const c = document.querySelector('#app .content'); if (c) c.scrollTop = 0; }
   if (tab === 'progreso') setTimeout(applyProgView, 0);
   if (tab === 'registro' && _homeShowAll) { _homeShowAll = false; setTimeout(updateHomeDash, 0); }
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -5143,7 +5243,7 @@ function renderRoutinePillsSelector() {
 }
 window.goCreateRoutine = () => {
   closeModal('modal-start');
-  switchTab('perfil', document.querySelector('[data-tab=perfil]'));
+  switchTab('entrenar');
   setTimeout(() => {
     const el = document.getElementById('routines-section');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -5473,6 +5573,53 @@ function renderBitacora() {
   } catch (e) { console.warn('bitácora:', e); box.innerHTML = '<div class="bt-card bt-s">No se pudo armar la bitácora.</div>'; }
 }
 
+
+/* ── v1.43: ENTRENAR · AJUSTES · EDITAR PERFIL ──
+   Barra de abajo con 5 botones. Entrenar junta empezar, ejercicios sueltos, repetir el último, Mis rutinas
+   (se mudaron del Perfil, con ▶ para arrancar y Editar para ver/cambiar sus ejercicios) y la Biblioteca.
+   Ajustes (engranaje) tiene lo que antes estaba en la configuración del Perfil; apodo, frase y objetivo
+   pasan a la hoja Editar perfil. Los elementos conservan sus id, así que el resto del código no cambió. */
+const _rtOpen = new Set();
+window.rtToggle = (fid) => { if (_rtOpen.has(fid)) _rtOpen.delete(fid); else _rtOpen.add(fid); renderRoutines(); };
+window.entStartRoutine = (fid) => { startFromRoutine(fid); setTimeout(() => switchTab('registro'), 50); };
+function lastRealSession() { return history.filter(h => !h.pesoOnly && (h.exercises || []).length).slice().sort((a, b) => new Date(b.date) - new Date(a.date))[0]; }
+window.repeatLastSession = () => {
+  const last = lastRealSession(); if (!last) { showToast('Todavía no hay entrenos guardados'); return; }
+  const ids = [];
+  (last.exercises || []).forEach(e => { const m = findExMatch(e.name, e.muscle); if (m && !ids.includes(m.id)) ids.push(m.id); });
+  if (!ids.length) { showToast('No encontré esos ejercicios en tu lista'); return; }
+  sessionPlan = ids; sessionPlanActive = true; activeRoutineId = null; activeRoutineName = '';
+  renderExercises(); renderSessionPlannerBar(); renderRoutinePillsSelector(); saveSessionPlanState();
+  showToast(`▶ Igual que el ${new Date(last.date).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric' })}: ${ids.length} ejercicio${ids.length === 1 ? '' : 's'}`);
+  switchTab('registro');
+};
+function renderEntrenar() {
+  const box = document.getElementById('ent-start'); if (!box) return;
+  const active = sessionPlanActive && sessionPlan.length > 0, kz = appModeOf() === 'kaishu';
+  if (active) box.innerHTML = `<button type="button" class="ent-go" onclick="switchTab('registro');setTimeout(openWorkoutMode,60)"><span class="ent-go-ic">⚡</span><span><b>Seguir el entreno</b><span class="s">${escHtml(activeRoutineName || 'Sesión de hoy')} · pantalla completa</span></span></button>`;
+  else {
+    const sg = homeSuggestion();
+    box.innerHTML = sg ? `<button type="button" class="ent-go" onclick="entStartRoutine('${sg.r.fid}')"><span class="ent-go-ic">▶</span><span><b>${kz ? '¡A entrenar! ' : 'Empezar '}${escHtml(sg.r.name)}</b><span class="s">${sg.d ? 'La que hace más que no hacés · ' + agoText(sg.d) : 'Todavía no la hiciste'}${kz ? ' · +10 XP' : ''}</span></span></button>`
+      : `<button type="button" class="ent-go" onclick="openStartSheet()"><span class="ent-go-ic">▶</span><span><b>Empezar entreno</b><span class="s">Elegí una rutina o los ejercicios de hoy</span></span></button>`;
+  }
+  const last = lastRealSession(), el = document.getElementById('ent-last');
+  if (el) el.textContent = last ? sessionTitle(last) + ' · ' + agoText(new Date(last.date)) : 'Todavía no hay entrenos';
+  renderRoutines();
+}
+window.openAjustes = () => { document.getElementById('ajustes-screen').classList.add('open'); try { renderProfile(); } catch (e) {} };
+window.closeAjustes = () => { document.getElementById('ajustes-screen').classList.remove('open'); };
+window.openEditProfile = () => { try { renderProfile(); } catch (e) {} document.getElementById('modal-edit-profile').classList.add('open'); };
+document.getElementById('modal-edit-profile').addEventListener('click', function (e) { if (e.target === this) closeModal('modal-edit-profile'); });
+function renderPerfilPhotos() {
+  const box = document.getElementById('perfil-photos'); if (!box) return;
+  const photos = (profile.progressPhotos || []).slice().sort((a, b) => a.month.localeCompare(b.month));
+  const lab = m => { const [y, mo] = m.split('-').map(Number); return new Date(y, mo - 1, 1).toLocaleDateString('es-AR', { month: 'short' }).replace('.', ''); };
+  const cur = localDateStr().slice(0, 7), has = photos.some(p => p.month === cur);
+  const tiles = photos.slice(-3).map(p => `<button type="button" class="pp-t" onclick="viewPhoto('${p.month}')" style="background-image:url('${p.url}')"><span>${lab(p.month)}</span></button>`).join('')
+    + (has ? '' : `<button type="button" class="pp-t pp-add" onclick="openProgressPhotosScreen();setTimeout(openAddPhotoModal,50)"><span>+ ${lab(cur)}</span></button>`);
+  box.innerHTML = `<div class="ent-rh"><span>Fotos de progreso</span><button type="button" onclick="openProgressPhotosScreen()">${photos.length ? photos.length + (photos.length === 1 ? ' foto' : ' fotos') + ' ›' : 'Ver ›'}</button></div><div class="pp-row">${tiles}</div>`;
+}
+
 /* ── EMPEZAR ENTRENO (v1.20) ──
    One entry point instead of "Planificar sesión" + "Modo entrenamiento", which opened
    two near-identical pickers. With nothing in progress the button opens the start sheet
@@ -5567,18 +5714,14 @@ window.loadRoutine = (fid) => {
 function renderRoutines() {
   const list = document.getElementById('routines-list');
   if (!routines.length) { list.innerHTML = `<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">No tenés rutinas guardadas.<br>Creá una abajo.</div></div>`; return; }
-  list.innerHTML = routines.map(r => `
-    <div class="routine-manage-card">
-      <div class="routine-manage-header">
-        <div>
-          <div class="routine-manage-name">${escHtml(r.name)}</div>
-          <div class="routine-manage-count">${(r.exercises||[]).length} ejercicios</div>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center">
-          <button onclick="openAddToRoutine('${r.fid}')" style="padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:none;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--muted)">+ Ejercicio</button>
-          <button onclick="deleteRoutine('${r.fid}')" style="background:none;border:none;font-size:16px;cursor:pointer;color:var(--subtle)">🗑</button>
-        </div>
+  list.innerHTML = routines.map(r => { const n = (r.exercises||[]).length, on = activeRoutineId === r.fid, open = _rtOpen.has(r.fid), ago = routineLastAgo(r); return `
+    <div class="rt-card">
+      <div class="rt-head">
+        <button type="button" class="rt-play ${on ? 'on' : ''}" onclick="${on ? 'switchTab(\'registro\')' : `entStartRoutine('${r.fid}')`}" aria-label="${on ? 'En curso' : 'Empezar ' + escHtml(r.name)}">${on ? '■' : '▶'}</button>
+        <div class="rt-txt"><div class="rt-name">${escHtml(r.name)}</div><div class="rt-meta">${on ? 'En curso' : n + ' ejercicio' + (n === 1 ? '' : 's') + (ago ? ' · ' + ago : '')}</div></div>
+        <button type="button" class="rt-edit" onclick="rtToggle('${r.fid}')">${open ? 'Listo' : 'Editar'}</button>
       </div>
+      ${open ? `<div class="rt-body"><div class="rt-actions"><button type="button" onclick="openAddToRoutine('${r.fid}')">+ Ejercicio</button><button type="button" onclick="deleteRoutine('${r.fid}')">🗑 Borrar rutina</button></div>
       <div class="routine-ex-list">
         ${(r.exercises||[]).map((e,i) => `
           <div class="routine-ex-row">
@@ -5586,8 +5729,8 @@ function renderRoutines() {
             <button class="routine-del-btn" onclick="removeExFromRoutine('${r.fid}',${i})">✕</button>
           </div>`).join('')}
         ${!(r.exercises||[]).length ? '<div style="padding:10px 14px;font-size:13px;color:var(--subtle)">Sin ejercicios aún</div>' : ''}
-      </div>
-    </div>`).join('');
+      </div></div>` : ''}
+    </div>`; }).join('');
 }
 
 window.openNewRoutineModal = () => { document.getElementById('routine-name-inp').value=''; document.getElementById('modal-new-routine').classList.add('open'); };
@@ -6904,14 +7047,14 @@ function applyComidasVisibility() {
     dot.style.background = on ? '#fff' : '#888';
   }
   if (!on && document.getElementById('tab-comidas')?.classList.contains('active')) {
-    switchTab('perfil', document.querySelector('[data-tab=perfil]'));
+    switchTab('progreso');
   }
 }
 window.toggleComidas = () => {
   profile.showComidas = !comidasEnabled();
   applyComidasVisibility();
   autoSaveProfile(300);
-  showToast(profile.showComidas ? '🍽️ Pestaña Comidas activada (al final del menú)' : 'Pestaña Comidas oculta — tus anotaciones quedan guardadas');
+  showToast(profile.showComidas ? '🍽️ Comidas activada (dentro de Progreso)' : 'Pestaña Comidas oculta — tus anotaciones quedan guardadas');
 };
 function openComidasTab() {
   const inp = document.getElementById('nutri-date-inp');
@@ -8083,6 +8226,7 @@ function appThemeOf() {
 function applyAppMode() {
   document.body.classList.toggle('t-mod', appThemeOf() === 'moderno');
   setTimeout(updateHomeDash, 0); setTimeout(applyProgView, 0);
+  { const pl = document.getElementById('nav-prog-label'); if (pl) pl.textContent = appModeOf() === 'kaishu' ? 'Bitácora' : 'Progreso'; }
   const m = appModeOf(), el = document.getElementById('mode-current');
   if (el) el.textContent = MODE_NAMES[m] + (m === 'sin' ? ' · estilo ' + (profile.appStyle === 'moderno' ? 'moderno' : 'clásico') : '');
 }
@@ -8097,8 +8241,8 @@ window.openModeScreen = (onboarding) => {
   const isNew = onboarding && !history.length && !(profile.guideVersion || 0);
   document.getElementById('mode-step').textContent = !onboarding ? 'Perfil' : isNew ? '¡Cuenta creada! · Paso 1 de 3' : 'Novedad';
   document.getElementById('mode-sub').textContent = onboarding && !isNew
-    ? 'Ahora podés elegir cómo se ve la app. Tus datos no cambian y lo podés cambiar cuando quieras en Perfil.'
-    : 'Tus datos son los mismos en los tres. Después lo cambiás en Perfil → Cómo ver la app.';
+    ? 'Ahora podés elegir cómo se ve la app. Tus datos no cambian y lo podés cambiar cuando quieras en Ajustes (⚙️).'
+    : 'Tus datos son los mismos en los tres. Después lo cambiás en Ajustes (⚙️).';
   document.getElementById('mode-cancel').style.display = onboarding ? 'none' : '';
   const path = (profile.kaishu && KZ[profile.kaishu.path]) ? profile.kaishu.path : 'mecha';
   let src = ''; try { src = kzImg(path, profile.kaishu ? kzStageFor(path, (kaishuStateRaw() || {}).level || 0) : 0); } catch (e) { src = kzImg(path, 0); }
@@ -8639,6 +8783,7 @@ window.openSessionPlannerPicker = (addingMore = false) => {
     renderRoutinePillsSelector();
     saveSessionPlanState();
     const wmOpen = document.getElementById('workout-mode-overlay').classList.contains('open');
+    if (document.getElementById('tab-entrenar')?.classList.contains('active')) switchTab('registro');
     if (mode === 'full' || wmOpen) { openWorkoutMode(); return; }
     showToast(addingMore ? 'Sesión actualizada ✓' : `▶ Sesión lista: ${sessionPlan.length} ejercicio${sessionPlan.length===1?'':'s'}`);
   };
