@@ -906,6 +906,46 @@ body.t-mod .hd-kz-name,body.t-mod .hd-week-t{font-family:'Chakra Petch','DM Sans
 .kz-node-l{font-size:11px;color:var(--muted,#9a9790);text-align:center;line-height:1.2}
 body.t-mod .kz-card-h,body.t-mod .kz-card-p,body.t-mod .kz-unlock-t,body.t-mod .kz-sec,body.t-mod .kz-name,body.t-mod .kz-lvbadge b{font-family:'Chakra Petch','DM Sans',sans-serif}
 body.t-mod .kz-card-h,body.t-mod .kz-sec{text-transform:uppercase}
+
+/* ── v1.40: PROGRESO — vista Clásica (la de siempre, completa) o Bitácora (rediseño B) ── */
+.pv-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:10px 12px 2px;background:var(--surface,#161616);border:1px solid var(--border,#2e2e2e);border-radius:12px;padding:4px}
+.pv-switch button{height:34px;border:0;border-radius:9px;background:none;color:var(--muted,#9a9790);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+.pv-switch button.on{background:var(--accent,#E83535);color:var(--on-accent,#fff)}
+#prog-bitacora{display:none;padding:0 12px 24px}
+#tab-progreso.pv-b #prog-bitacora{display:block}#tab-progreso.pv-b #prog-clasica{display:none}
+.bt-card{background:var(--surface,#161616);border:1px solid var(--border,#2e2e2e);border-radius:18px;padding:14px;margin-top:12px}
+.bt-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bt-t{font-size:14px;font-weight:700;letter-spacing:.3px}
+.bt-s{font-size:12px;color:var(--muted,#9a9790)}
+.bt-sec{font-size:13px;font-weight:700;color:var(--muted,#9a9790);letter-spacing:.4px;margin:16px 2px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.bt-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.bt-kpis b{display:block;font-size:24px;font-weight:700;font-family:'DM Mono',monospace;line-height:1.1}
+.bt-kpis span{font-size:12px;color:var(--muted,#9a9790)}
+.bt-gold{color:#F5C542}
+.bt-bars{display:block;width:100%;height:auto;margin-top:8px}
+.bt-troph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bt-tr{background:var(--surface,#161616);border:1px solid var(--border,#2e2e2e);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;min-width:0}
+.bt-tr-i{font-size:24px;line-height:1}
+.bt-tr-n{font-size:12px;font-weight:700;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bt-tr-v{font-size:12px;font-weight:700;color:#F5C542;white-space:nowrap}
+.bt-tr-d{font-size:11px;color:var(--muted,#9a9790)}
+.bt-zone{display:grid;grid-template-columns:72px 1fr 30px;align-items:center;gap:8px;margin-top:8px;font-size:13px}
+.bt-zone-bar{height:10px;border-radius:3px;background:var(--border,#2e2e2e);overflow:hidden}.bt-zone-bar i{display:block;height:100%}
+.bt-zone b{text-align:right;font-family:'DM Mono',monospace;font-weight:500}
+.bt-warn{font-size:12px;color:#FFD166;margin-top:10px}
+.bt-log{display:flex;gap:10px;align-items:stretch;margin-top:8px;cursor:pointer}
+.bt-log-d{width:46px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface,#161616);border:1px solid var(--border,#2e2e2e);border-radius:12px}
+.bt-log-d b{font-size:18px;line-height:1;font-family:'DM Mono',monospace}.bt-log-d span{font-size:11px;color:var(--muted,#9a9790)}
+.bt-log-b{flex:1;min-width:0;background:var(--surface,#161616);border:1px solid var(--border,#2e2e2e);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.bt-log-t{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.bt-log-t span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt-log-x{color:#F5C542;white-space:nowrap;font-size:13px}
+.bt-photo{display:flex;align-items:center;gap:12px;cursor:pointer}
+.bt-photo-im{width:56px;height:56px;border-radius:12px;background:var(--surface2,#1e1e1e);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:24px}
+.bt-photo-im img{width:100%;height:100%;object-fit:cover}
+.bt-more{width:100%;margin-top:10px;padding:11px;border-radius:12px;border:1px solid var(--border,#2e2e2e);background:none;color:var(--text,#f0ede8);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+body.t-mod .bt-t,body.t-mod .bt-sec,body.t-mod .bt-kpis b,body.t-mod .pv-switch button,body.t-mod .bt-log-d b{font-family:'Chakra Petch','DM Sans',sans-serif}
+body.t-mod .bt-t,body.t-mod .bt-sec{text-transform:uppercase}
 </style>
   <script>
     if ('serviceWorker' in navigator) {
@@ -1119,6 +1159,9 @@ body.t-mod .kz-card-h,body.t-mod .kz-sec{text-transform:uppercase}
 
     <!-- PROGRESO -->
     <div id="tab-progreso" class="tab">
+      <div class="pv-switch" role="group" aria-label="Forma de ver el progreso"><button type="button" data-v="clasica" onclick="setProgView('clasica')">Clásica</button><button type="button" data-v="bitacora" onclick="setProgView('bitacora')">Bitácora</button></div>
+      <div id="prog-bitacora"></div>
+      <div id="prog-clasica">
       <div class="stats-grid" id="global-stats"></div>
       <div id="objetivo-banner"></div>
       <div id="photos-card"></div>
@@ -1192,6 +1235,7 @@ body.t-mod .kz-card-h,body.t-mod .kz-sec{text-transform:uppercase}
       </div>
       <div id="progressChart-hint" style="margin:4px 12px 0;font-size:10px;color:#444;text-align:center;display:none">← Deslizá para ver más meses →</div>
       <div style="height:20px"></div>
+      </div>
     </div>
 
     <!-- COACH IA -->
@@ -1414,7 +1458,7 @@ body.t-mod .kz-card-h,body.t-mod .kz-sec{text-transform:uppercase}
         <button class="profile-link-btn" onclick="openGuide(0)">📖 Ver la guía de la app</button>
         <button class="profile-link-btn" onclick="exportData()">⬇️ Exportar mis datos (JSON)</button>
         <button onclick="doLogout()" style="width:100%;margin-top:10px;padding:12px;background:none;border:1px solid #2e2e2e;border-radius:var(--radius-sm);color:#666;font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer">Cerrar sesión</button>
-        <div style="text-align:center;font-size:10px;color:#444;font-family:'DM Mono',monospace;letter-spacing:1px;margin-top:14px">KaishuGymLog v1.39</div>
+        <div style="text-align:center;font-size:10px;color:#444;font-family:'DM Mono',monospace;letter-spacing:1px;margin-top:14px">KaishuGymLog v1.40</div>
       </div>
 
       <!-- MIS RUTINAS -->
@@ -3784,6 +3828,7 @@ function renderAll() {
 
 /* ── TABS ── */
 window.switchTab = (tab, btn) => {
+  if (tab === 'progreso') setTimeout(applyProgView, 0);
   if (tab === 'registro' && _homeShowAll) { _homeShowAll = false; setTimeout(updateHomeDash, 0); }
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -4934,6 +4979,7 @@ window.goCreateRoutine = () => {
 let _homeShowAll = false;
 window.homeShowAll = () => { _homeShowAll = true; updateHomeDash(); window.scrollTo(0, 0); };
 const HOME_GOAL = 3; // días por semana (la misma vara de la XP: semana de 3+ días)
+function monthRecordCount() { const ms = new Date(new Date().getFullYear(), new Date().getMonth(), 1); let n = 0; walkRecords((session, recs) => { if (new Date(session.date) >= ms) n += recs.length; }); return n; }
 function homeIsIdle() {
   if (_homeShowAll) return false;
   if (sessionPlanActive && sessionPlan.length > 0) return false;
@@ -5020,7 +5066,7 @@ function updateHomeDash() {
       hero = `<button type="button" class="hd-card hd-kz" onclick="openKaishu()"><span class="hd-kz-fig" style="font-size:64px;align-items:center">🥚</span>
         <span class="hd-kz-txt"><span class="hd-kz-name">Elegí tu Kaishu</span><span class="hd-sub">Una mascota que crece con cada entreno: Sombra, Mecha o Espina.</span><span class="hd-next" style="color:var(--accent,#E83535);font-weight:700">Elegir camino ›</span></span></button>`;
     } else {
-      const wk0 = homeWeek(), nw = wk0.set.size, n0 = new Date(), ms0 = new Date(n0.getFullYear(), n0.getMonth(), 1), rm = recordsInRange(ms0, n0).length;
+      const wk0 = homeWeek(), nw = wk0.set.size, n0 = new Date(), ms0 = new Date(n0.getFullYear(), n0.getMonth(), 1), rm = monthRecordCount();
       hero = `<div class="hd-pair">
         <div class="hd-card hd-tile"><span class="hd-sub">Entrenos semana</span><b>${nw}</b><span class="hd-sub">objetivo ${HOME_GOAL} días</span></div>
         <div class="hd-card hd-tile"><span class="hd-sub">Récords del mes</span><b style="color:var(--accent,#E83535)">${rm}</b><span class="hd-sub">en ${n0.toLocaleDateString('es-AR', { month: 'long' })}</span></div>
@@ -5035,7 +5081,7 @@ function updateHomeDash() {
     // números del mes
     const now = new Date(), ms = new Date(now.getFullYear(), now.getMonth(), 1);
     const mDays = countTrainingDays(history.filter(h => new Date(h.date) >= ms));
-    const mRecs = recordsInRange(ms, now).length;
+    const mRecs = monthRecordCount();
     if (kzOff()) { // sin mascota: los récords del mes ya están arriba
       const sk = homeGoalStreak();
       kp.innerHTML = `<div class="hd-kpi"><span>Entrenos del mes</span><b>${mDays}</b></div>`
@@ -5051,6 +5097,106 @@ function updateHomeDash() {
     const sg = homeSuggestion(), su = document.getElementById('start-btn-sub');
     if (sg && su) su.textContent = 'Te toca ' + sg.r.name + (sg.d ? ' · ' + agoText(sg.d) : '');
   } catch (e) { console.warn('inicio:', e); }
+}
+
+
+/* ── v1.40: PROGRESO · BITÁCORA ──
+   Otra forma de ver el mismo historial (rediseño B). La vista Clásica queda entera (fotos, consistencia,
+   peso, 3 grandes, músculos, gráfico). Se elige con el interruptor de arriba y se guarda en
+   profile.progView; si nunca eligió: Modo Kaishu arranca en Bitácora, el resto en Clásica.
+   Con Kaishu cuenta XP (+10 día, +5 récord, +10 al llegar a 3 días en la semana, desde que lo elegiste);
+   sin mascota, días, volumen y récords. */
+function progViewOf() { return profile.progView || (appModeOf() === 'kaishu' ? 'bitacora' : 'clasica'); }
+window.setProgView = (v) => {
+  const was = progViewOf();
+  profile.progView = v; if (currentUser) autoSaveProfile(400);
+  applyProgView();
+  if (v === 'clasica' && was !== 'clasica') { try { renderProgress(); } catch (e) {} } // los gráficos se dibujan visibles
+};
+function applyProgView() {
+  const tab = document.getElementById('tab-progreso'); if (!tab) return;
+  const v = progViewOf();
+  tab.classList.toggle('pv-b', v === 'bitacora');
+  tab.querySelectorAll('.pv-switch button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  if (v === 'bitacora') renderBitacora();
+}
+const BT_MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+function sessionTitle(h) { // "Pecho y Brazos": las 2 zonas con más series de la sesión
+  const c = new Map();
+  (h.exercises || []).forEach(e => { const a = kzAreaOf(e.muscle) || muscleGroupOf(e.muscle || '') || 'Otros'; c.set(a, (c.get(a) || 0) + (e.series || []).length); });
+  const top = [...c.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]);
+  return top.length ? top.join(' y ') : 'Entreno';
+}
+function renderBitacora() {
+  const box = document.getElementById('prog-bitacora'); if (!box) return;
+  try {
+    const now = new Date(), ms = new Date(now.getFullYear(), now.getMonth(), 1), me = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+    const st = kaishuState(), since = st ? new Date(profile.kaishu.startedAt || 0) : null;
+    const real = history.filter(h => !h.pesoOnly).slice().sort((a, b) => new Date(a.date) - new Date(b.date));
+    // récords por sesión (motor único)
+    const recBySession = new Map(), allRecs = [];
+    walkRecords((session, recs) => { recBySession.set(session, recs.length); recs.forEach(r => allRecs.push({ r, date: new Date(session.date) })); });
+    // XP por sesión: +10 el primer entreno del día, +5 por récord, +10 al llegar al 3er día de la semana
+    const dayFirst = new Set(), weekDays = new Map(), xpOf = new Map();
+    real.forEach(h => {
+      const d = new Date(h.date), di = dayIndex(d), w = mondayIndex(d);
+      let xp = 0;
+      if (!dayFirst.has(di)) { dayFirst.add(di); xp += 10; if (!weekDays.has(w)) weekDays.set(w, new Set()); weekDays.get(w).add(di); if (weekDays.get(w).size === 3) xp += 10; }
+      xp += 5 * (recBySession.get(h) || 0);
+      xpOf.set(h, xp);
+    });
+    const counts = h => !since || new Date(h.date) >= since;
+    const inMonth = real.filter(h => { const d = new Date(h.date); return d >= ms && d <= me; });
+    const mDays = countTrainingDays(inMonth), mRecs = monthRecordCount();
+    const vol = list => list.reduce((a, h) => a + (h.exercises || []).reduce((b, e) => b + (e.series || []).reduce((c, x) => x.done === false ? c : c + (parseFloat(x.kg) || 0) * (parseFloat(x.reps) || 0), 0), 0), 0);
+    const fmtVol = kg => kg >= 1000 ? (Math.round(kg / 100) / 10).toLocaleString('es-AR') + ' t' : Math.round(kg) + ' kg';
+    const mXP = inMonth.filter(counts).reduce((a, h) => a + (xpOf.get(h) || 0), 0);
+    const left = Math.round((me - now) / 86400000);
+    const first = st ? [`<b class="bt-gold">+${mXP}</b><span>XP ganada</span>`] : [`<b class="bt-gold">${fmtVol(vol(inMonth))}</b><span>volumen</span>`];
+    // semanas del mes (lunes a domingo)
+    const weeks = []; for (let w = mondayIndex(ms); w <= mondayIndex(me); w += 7) weeks.push(w);
+    const wkVal = weeks.map(w => { const l = real.filter(h => mondayIndex(new Date(h.date)) === w);
+      return st ? l.filter(counts).reduce((a, h) => a + (xpOf.get(h) || 0), 0) : new Set(l.map(h => dayIndex(new Date(h.date)))).size; });
+    const curW = mondayIndex(now), maxV = Math.max(1, ...wkVal), n = weeks.length, bw = 44, gap = (330 - n * bw) / (n + 1);
+    const bars = weeks.map((w, i) => {
+      const x = gap + i * (bw + gap), v = wkVal[i], h = Math.round(v / maxV * 74), y = 90 - h, fut = w > curW, cur = w === curW;
+      const bar = fut ? '' : cur && !v ? `<line x1="${x}" y1="88" x2="${x + bw}" y2="88" stroke="#F5C542" stroke-width="2" stroke-dasharray="4 3"/>`
+        : `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(h, 2)}" rx="4" fill="#F5C542" ${cur ? 'fill-opacity=".55"' : ''}/>`;
+      return bar + (fut ? '' : `<text x="${x + bw / 2}" y="${(cur && !v ? 80 : y - 5)}" text-anchor="middle" class="bt-bv">${v}</text>`)
+        + `<text x="${x + bw / 2}" y="106" text-anchor="middle" class="bt-bl">${cur ? 'Esta' : 'Sem ' + (i + 1)}</text>`;
+    }).join('');
+    let h = `<div class="bt-card"><div class="bt-h"><span class="bt-t">Temporada ${now.toLocaleDateString('es-AR', { month: 'long' })}</span><span class="bt-s">${left > 0 ? 'quedan ' + left + ' días' : 'último día'}</span></div>
+      <div class="bt-kpis"><div>${first.join('')}</div><div><b>${mDays}</b><span>${mDays === 1 ? 'entreno' : 'entrenos'}</span></div><div><b>${mRecs}</b><span>récords</span></div></div>
+      <div class="bt-s" style="margin-top:10px">${st ? 'XP' : 'Días'} por semana</div>
+      <svg class="bt-bars" viewBox="0 0 330 110" role="img" aria-label="${st ? 'XP' : 'Días'} por semana: ${wkVal.map((v, i) => 'semana ' + (i + 1) + ' ' + v).join(', ')}">
+        <style>.bt-bv{font:700 12px 'DM Mono',monospace;fill:var(--text,#f0ede8)}.bt-bl{font:11px 'DM Sans',sans-serif;fill:var(--muted,#9a9790)}</style>
+        <line x1="0" y1="90" x2="330" y2="90" stroke="var(--border,#2e2e2e)"/>${bars}</svg></div>`;
+    // trofeos
+    const tro = allRecs.slice(-3).reverse();
+    h += `<div class="bt-sec"><span>Trofeos recientes</span><span class="bt-s">${allRecs.length} en total</span></div>`;
+    h += tro.length ? `<div class="bt-troph">${tro.map(t => `<div class="bt-tr"><span class="bt-tr-i">${t.r.kind === 'peso' ? '🏆' : t.r.kind === 'reps' ? '🔁' : '⏱️'}</span><span class="bt-tr-n">${escHtml(t.r.name)}</span><span class="bt-tr-v">${escHtml(t.r.value)}</span><span class="bt-tr-d">${t.date.getDate()} ${BT_MONTHS[t.date.getMonth()]}</span></div>`).join('')}</div>`
+      : `<div class="bt-card bt-s" style="margin-top:0">Tus récords van a aparecer acá.</div>`;
+    // zonas del mes
+    const Z = ['Pecho', 'Espalda', 'Piernas', 'Hombros', 'Brazos', 'Core'], zc = new Map(Z.map(z => [z, 0]));
+    inMonth.forEach(x => (x.exercises || []).forEach(e => { const a = kzAreaOf(e.muscle); if (a) zc.set(a, zc.get(a) + (e.series || []).filter(q => q.done !== false).length); }));
+    const zmax = Math.max(1, ...zc.values()), weak = Z.filter(z => zc.get(z) < zmax * 0.3);
+    h += `<div class="bt-card"><div class="bt-h"><span class="bt-t">Zonas del mes</span><span class="bt-s">series hechas</span></div>
+      ${Z.map(z => { const v = zc.get(z), w = weak.includes(z); return `<div class="bt-zone"><span>${z}</span><span class="bt-zone-bar"><i style="width:${Math.max(v ? 3 : 0, v / zmax * 100)}%;background:${w ? '#FFD166' : 'var(--accent,#E83535)'}"></i></span><b>${v}</b></div>`; }).join('')}
+      ${mDays && weak.length ? `<div class="bt-warn">${weak.join(', ')} ${weak.length === 1 ? 'quedó floja' : 'quedaron flojas'} este mes.</div>` : ''}</div>`;
+    // fotos de progreso
+    const photos = (profile.progressPhotos || []).slice().sort((a, b) => String(a.month || a.date || '').localeCompare(String(b.month || b.date || '')));
+    const lastP = photos[photos.length - 1], pSrc = lastP && (lastP.url || lastP.dataUrl || lastP.src);
+    h += `<div class="bt-card bt-photo" onclick="openProgressPhotosScreen()" role="button"><span class="bt-photo-im">${pSrc ? `<img src="${escHtml(pSrc)}" alt="">` : '📸'}</span><span style="flex:1;min-width:0"><span class="bt-t" style="display:block">Fotos de progreso</span><span class="bt-s">${photos.length ? photos.length + (photos.length === 1 ? ' foto' : ' fotos') + ' · tocá para verlas o sumar la del mes' : 'Sacate una por mes y mirá el cambio'}</span></span><span style="color:var(--muted,#9a9790);font-size:20px">›</span></div>`;
+    // diario
+    const logs = real.slice(-6).reverse();
+    h += `<div class="bt-sec"><span>${st ? 'Diario de batallas' : 'Últimos entrenos'}</span></div>`;
+    h += logs.length ? logs.map(x => { const d = new Date(x.date), r = recBySession.get(x) || 0, nS = (x.exercises || []).reduce((a, e) => a + (e.series || []).length, 0);
+      const right = st ? (counts(x) ? '+' + (xpOf.get(x) || 0) + ' XP' : '') : (r ? r + (r === 1 ? ' récord' : ' récords') : '');
+      return `<div class="bt-log" onclick="switchTab('historial', document.querySelector('[data-tab=historial]'))"><span class="bt-log-d"><b>${d.getDate()}</b><span>${BT_MONTHS[d.getMonth()]}</span></span><span class="bt-log-b"><span class="bt-log-t"><span>${escHtml(sessionTitle(x))}</span><span class="bt-log-x">${right}</span></span><span class="bt-s">${nS} series · ${(x.exercises || []).length} ejercicios${st && r ? ' · ' + r + (r === 1 ? ' récord' : ' récords') : ''} · ${fmtVol(vol([x]))}</span></span></div>`; }).join('')
+      : `<div class="bt-card bt-s" style="margin-top:0">Cuando guardes tu primer entreno aparece acá.</div>`;
+    h += `<button type="button" class="bt-more" onclick="switchTab('historial', document.querySelector('[data-tab=historial]'))">Ver historial completo</button>`;
+    box.innerHTML = h;
+  } catch (e) { console.warn('bitácora:', e); box.innerHTML = '<div class="bt-card bt-s">No se pudo armar la bitácora.</div>'; }
 }
 
 /* ── EMPEZAR ENTRENO (v1.20) ──
@@ -7632,7 +7778,7 @@ function appThemeOf() {
 }
 function applyAppMode() {
   document.body.classList.toggle('t-mod', appThemeOf() === 'moderno');
-  setTimeout(updateHomeDash, 0);
+  setTimeout(updateHomeDash, 0); setTimeout(applyProgView, 0);
   const m = appModeOf(), el = document.getElementById('mode-current');
   if (el) el.textContent = MODE_NAMES[m] + (m === 'sin' ? ' · estilo ' + (profile.appStyle === 'moderno' ? 'moderno' : 'clásico') : '');
 }
@@ -9091,6 +9237,7 @@ window.openProgressPhotosScreen = () => {
   document.getElementById('progress-photos-screen').style.display = 'flex';
 };
 window.closeProgressPhotosScreen = () => {
+  setTimeout(applyProgView, 0);
   document.getElementById('progress-photos-screen').style.display = 'none';
 };
 
