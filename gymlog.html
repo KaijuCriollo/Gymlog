@@ -1231,7 +1231,7 @@ body.t-mod .pu-tile>b{font-family:'Chakra Petch','DM Sans',sans-serif}
 #auth-screen .auth-input{height:46px;padding:0 14px;border-radius:10px;border:2px solid rgba(150,180,255,.45)!important;background:rgba(4,10,42,.8)!important;color:#fff!important;font-size:16px}
 #auth-screen .auth-input::placeholder{color:#8794C4}
 #auth-screen .auth-input:focus{border-color:#4FE3FF!important;outline:none}
-#auth-screen .auth-btn{height:54px;padding:0;border-radius:12px;color:#07104A;font-family:'Chakra Petch','DM Sans',sans-serif;font-weight:700;font-size:19px;box-shadow:0 4px 0 rgba(0,0,0,.35);margin-top:2px}
+#auth-screen .auth-btn{background:#FF8A2B!important;height:54px;padding:0;border-radius:12px;color:#07104A;font-family:'Chakra Petch','DM Sans',sans-serif;font-weight:700;font-size:19px;box-shadow:0 4px 0 rgba(0,0,0,.35);margin-top:2px}
 #auth-screen .lg-forgot{display:block;margin:10px auto 0;background:none;border:0;color:#B9C7F2;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer}
 #auth-screen .auth-error{margin-top:8px}
 #auth-screen .lg-ok{font-size:12px;color:#7CF0B0;text-align:center;margin-top:8px;display:none}
@@ -1299,10 +1299,7 @@ body.t-mod .pu-tile>b{font-family:'Chakra Petch','DM Sans',sans-serif}
     try {
       var prof = JSON.parse(localStorage.getItem('gymlog_last_profile') || 'null');
       if (!prof) return;
-      var accent = prof.accentColor || '#FF8A2B';
-      document.getElementById('auth-screen').style.setProperty('--lg-acc', accent);
       if (prof.nickname) { document.getElementById('auth-preview-name').textContent = prof.nickname; document.getElementById('auth-hi').style.display = 'block'; }
-      document.getElementById('auth-btn').style.background = accent;
     } catch(e){}
   })();
   </script>
@@ -1765,7 +1762,7 @@ body.t-mod .pu-tile>b{font-family:'Chakra Petch','DM Sans',sans-serif}
     </div>
     <button type="button" class="aj-logout" onclick="doLogout()">Cerrar sesión</button>
     <div class="profile-autosave" id="profile-autosave">Los cambios se guardan solos</div>
-    <div class="aj-ver">KaishuGymLog v1.46</div>
+    <div class="aj-ver">KaishuGymLog v1.47</div>
   </div>
 </div>
 
@@ -3554,11 +3551,7 @@ function applyAccent(color) {
   // Save btn
   const saveBtn = document.querySelector('.save-btn');
   if (saveBtn) saveBtn.style.background = color;
-  // Auth btn
-  const authBtn = document.getElementById('auth-btn');
-  if (authBtn) authBtn.style.background = color;
-  const authScr = document.getElementById('auth-screen');
-  if (authScr) authScr.style.setProperty('--lg-acc', color);
+  // Login keeps its own fixed colors (v1.47)
   // Nav active color
   const style = document.getElementById('accent-style') || (() => {
     const s = document.createElement('style'); s.id = 'accent-style'; document.head.appendChild(s); return s;
@@ -3574,7 +3567,7 @@ function applyAccent(color) {
     .check-btn.done svg { stroke: ${color} !important; }
     .mood-chip.selected { background: ${palette.light} !important; border-color: ${color} !important; color: ${palette.dark} !important; }
     .streak-badge { background: rgba(0,0,0,0.25) !important; }
-    .auth-btn { background: ${color} !important; }
+
     .nutri-save-btn { background: ${color} !important; }
     .btn-confirm { background: ${color} !important; }
     .save-btn { background: ${color} !important; }
