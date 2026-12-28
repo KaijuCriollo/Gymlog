@@ -1679,42 +1679,11 @@ body.t-mod .pu-tile>b{font-family:'Chakra Petch','DM Sans',sans-serif}
         <div class="profile-field">
           
           <div style="font-size:11px;color:#666;margin:-2px 0 8px">Color de la app</div>
-          <div id="color-palette" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:4px">
-            <div class="color-swatch" data-color="#E83535" style="background:#E83535" onclick="selectAccent('#E83535',this)"></div>
-            <div class="color-swatch" data-color="#22c97a" style="background:#22c97a" onclick="selectAccent('#22c97a',this)"></div>
-            <div class="color-swatch" data-color="#3B7BE8" style="background:#3B7BE8" onclick="selectAccent('#3B7BE8',this)"></div>
-            <div class="color-swatch" data-color="#f0a04b" style="background:#f0a04b" onclick="selectAccent('#f0a04b',this)"></div>
-            <div class="color-swatch" data-color="#f5e642" style="background:#f5e642" onclick="selectAccent('#f5e642',this)"></div>
-            <div class="color-swatch" data-color="#e84dbb" style="background:#e84dbb" onclick="selectAccent('#e84dbb',this)"></div>
-            <div class="color-swatch" data-color="#9b5cf6" style="background:#9b5cf6" onclick="selectAccent('#9b5cf6',this)"></div>
-            <div class="color-swatch" data-color="#aaaaaa" style="background:#aaaaaa" onclick="selectAccent('#aaaaaa',this)"></div>
-            <div class="color-swatch" data-color="#2ec4b6" style="background:#2ec4b6" onclick="selectAccent('#2ec4b6',this)"></div>
-            <div class="color-swatch" data-color="#4361ee" style="background:#4361ee" onclick="selectAccent('#4361ee',this)"></div>
-            <div class="color-swatch" data-color="#ff5d8f" style="background:#ff5d8f" onclick="selectAccent('#ff5d8f',this)"></div>
-            <div class="color-swatch" data-color="#ff8c42" style="background:#ff8c42" onclick="selectAccent('#ff8c42',this)"></div>
-            <div class="color-swatch" data-color="#8ac926" style="background:#8ac926" onclick="selectAccent('#8ac926',this)"></div>
-            <div class="color-swatch" data-color="#06d6a0" style="background:#06d6a0" onclick="selectAccent('#06d6a0',this)"></div>
-            <div class="color-swatch" data-color="#c77dff" style="background:#c77dff" onclick="selectAccent('#c77dff',this)"></div>
-            <div class="color-swatch" data-color="#118ab2" style="background:#118ab2" onclick="selectAccent('#118ab2',this)"></div>
+          <div id="color-sin">
+          <div id="color-palette" style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:4px"><div class="color-swatch" data-color="#E83535" style="background:#E83535" onclick="selectAccent('#E83535',this)" title="Rojo"></div><div class="color-swatch" data-color="#ff8c42" style="background:#ff8c42" onclick="selectAccent('#ff8c42',this)" title="Naranja"></div><div class="color-swatch" data-color="#9b5cf6" style="background:#9b5cf6" onclick="selectAccent('#9b5cf6',this)" title="Violeta"></div><div class="color-swatch" data-color="#22c97a" style="background:#22c97a" onclick="selectAccent('#22c97a',this)" title="Verde"></div></div>
+          <div style="font-size:11px;color:#555;margin-top:8px">Los gráficos usan el mismo color.</div>
           </div>
-          <div style="font-size:11px;color:#666;margin:12px 0 8px">Color de gráficos <span style="color:#444">(independiente del color de la app)</span></div>
-          <div id="chart-color-palette" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:4px">
-            <div class="color-swatch chart-color-swatch" data-color="#E83535" style="background:#E83535" onclick="selectChartColor('#E83535',this)"></div>
-            <div class="color-swatch chart-color-swatch" data-color="#22c97a" style="background:#22c97a" onclick="selectChartColor('#22c97a',this)"></div>
-            <div class="color-swatch chart-color-swatch" data-color="#3B7BE8" style="background:#3B7BE8" onclick="selectChartColor('#3B7BE8',this)"></div>
-            <div class="color-swatch chart-color-swatch" data-color="#f0a04b" style="background:#f0a04b" onclick="selectChartColor('#f0a04b',this)"></div>
-            <div class="color-swatch chart-color-swatch" data-color="#f5e642" style="background:#f5e642" onclick="selectChartColor('#f5e642',this)"></div>
-            <div class="color-swatch chart-color-swatch" data-color="#e84dbb" style="background:#e84dbb" onclick="selectChartColor('#e84dbb',this)"></div>
-            <div class="color-swatch chart-color-swatch" data-color="#9b5cf6" style="background:#9b5cf6" onclick="selectChartColor('#9b5cf6',this)"></div>
-            <div class="color-swatch chart-color-swatch" data-color="#aaaaaa" style="background:#aaaaaa" onclick="selectChartColor('#aaaaaa',this)"></div>
-            <div class="color-swatch chart-color-swatch" data-color="#2ec4b6" style="background:#2ec4b6" onclick="selectChartColor('#2ec4b6',this)"></div>
-            <div class="color-swatch chart-color-swatch" data-color="#4361ee" style="background:#4361ee" onclick="selectChartColor('#4361ee',this)"></div>
-            <div class="color-swatch chart-color-swatch" data-color="#ff5d8f" style="background:#ff5d8f" onclick="selectChartColor('#ff5d8f',this)"></div>
-            <div class="color-swatch chart-color-swatch" data-color="#ff8c42" style="background:#ff8c42" onclick="selectChartColor('#ff8c42',this)"></div>
-            <div class="color-swatch chart-color-swatch" data-color="#8ac926" style="background:#8ac926" onclick="selectChartColor('#8ac926',this)"></div>
-            <div class="color-swatch chart-color-swatch" data-color="#06d6a0" style="background:#06d6a0" onclick="selectChartColor('#06d6a0',this)"></div>
-            <div class="color-swatch chart-color-swatch" data-color="#c77dff" style="background:#c77dff" onclick="selectChartColor('#c77dff',this)"></div>
-            <div class="color-swatch chart-color-swatch" data-color="#118ab2" style="background:#118ab2" onclick="selectChartColor('#118ab2',this)"></div>
+          <div id="color-kz" style="display:none;font-size:12px;color:#aaa;line-height:1.45">El color lo da tu Kaishu: <b style="color:#ff8c42">Mecha naranja</b> · <b style="color:#b57eff">Sombra violeta</b> · <b style="color:#22c97a">Espina verde</b>. Si usás la app sin mascota podés elegirlo.</div>
           </div>
         </div>
     </div>
@@ -1762,7 +1731,7 @@ body.t-mod .pu-tile>b{font-family:'Chakra Petch','DM Sans',sans-serif}
     </div>
     <button type="button" class="aj-logout" onclick="doLogout()">Cerrar sesión</button>
     <div class="profile-autosave" id="profile-autosave">Los cambios se guardan solos</div>
-    <div class="aj-ver">KaishuGymLog v1.47</div>
+    <div class="aj-ver">KaishuGymLog v1.48</div>
   </div>
 </div>
 
@@ -3583,7 +3552,7 @@ window.selectAccent = (color, el) => {
   profile.accentColor = color;
   document.querySelectorAll('#color-palette .color-swatch').forEach(s => s.classList.remove('selected'));
   el.classList.add('selected');
-  applyAccent(color);
+  applyAccent(color); applyChartColor(color);
   autoSaveProfile();
 };
 // v1.20: Perfil saves itself. Before, every change (color, objetivo, apodo) only lived in
@@ -3616,6 +3585,23 @@ window.profileTextCommit = () => {
 
 // Independent chart color (Peso line + peso/weekly stats charts) — separate from the
 // UI accent color so users can tell them apart in Perfil.
+const SIN_ACCENTS = ['#E83535', '#ff8c42', '#9b5cf6', '#22c97a'];
+const PATH_ACCENT = { mecha: '#ff8c42', sombra: '#9b5cf6', espina: '#22c97a' };
+// v1.48: color fijo por modo. Con Kaishu lo da el camino; sin mascota se elige entre 4.
+function effectiveAccent() {
+  const m = appModeOf();
+  if (m === 'sin') return SIN_ACCENTS.includes(profile.accentColor) ? profile.accentColor : '#E83535';
+  const p = profile.kaishu && profile.kaishu.path;
+  return PATH_ACCENT[p] || (m === 'kaishu' ? '#ff8c42' : '#E83535');
+}
+function refreshAccent() {
+  const c = effectiveAccent();
+  applyAccent(c); applyChartColor(c);
+  document.querySelectorAll('#color-palette .color-swatch').forEach(x => x.classList.toggle('selected', x.dataset.color === c));
+  const sin = appModeOf() === 'sin', a = document.getElementById('color-sin'), k = document.getElementById('color-kz');
+  if (a) a.style.display = sin ? '' : 'none'; if (k) k.style.display = sin ? 'none' : '';
+}
+window.refreshAccent = refreshAccent;
 function applyChartColor(color) {
   window._chartColor = color || '#E24B4A';
   const dot = document.getElementById('chart-dot-peso'); if (dot) dot.style.background = window._chartColor;
@@ -3754,7 +3740,7 @@ async function loadUserData() {
   // ── STEP 1: Show cached data instantly ──
   const hasCached = loadAppCache();
   if (hasCached && exercises.length > 0) {
-    if (profile.accentColor) applyAccent(profile.accentColor);
+    applyAccent(effectiveAccent());
     renderAll();
     showSync(false);
   }
@@ -3825,7 +3811,7 @@ async function loadUserData() {
       keepersChanged.forEach(k => saveEx(k));
       console.log('Deduplicación completa');
     }
-    if (profile.accentColor) applyAccent(profile.accentColor);
+    applyAccent(effectiveAccent());
     saveAppCache();
     _dataReady = true;
     _serverData = true;
@@ -4148,9 +4134,7 @@ function updateQuickPesoLast() {
 /* ── RENDER ALL ── */
 function renderAll() {
   // Apply accent color and profile settings immediately on load
-  if (profile.accentColor) applyAccent(profile.accentColor);
   applyAppMode();
-  applyChartColor(profile.chartColor || profile.accentColor || '#E24B4A');
   restoreSessionPlanState();
   renderFilters(); renderExercises(); renderMoods(); renderSessionPlannerBar(); renderRoutinePillsSelector(); renderRoutines(); renderProgressPhotos(); applyComidasVisibility();
   updateQuickPesoLast(); updateStreakBadge(); updateDaysSince();
@@ -7301,16 +7285,7 @@ function renderProfile() {
   if (profile.objetivo) {
     document.querySelectorAll('.objetivo-chip').forEach(ch => { if (ch.textContent.includes(profile.objetivo.split(' ').pop())) ch.classList.add('selected'); });
   }
-  const accent = profile.accentColor || '#E83535';
-  applyAccent(accent);
-  document.querySelectorAll('#color-palette .color-swatch').forEach(s => {
-    s.classList.toggle('selected', s.dataset.color === accent);
-  });
-  const chartCol = profile.chartColor || accent;
-  applyChartColor(chartCol);
-  document.querySelectorAll('#chart-color-palette .color-swatch').forEach(s => {
-    s.classList.toggle('selected', s.dataset.color === chartCol);
-  });
+  refreshAccent();
   // Init level mode buttons
   const savedMode = profile.levelMode || 'classic';
   currentLevelMode = savedMode;
@@ -8412,6 +8387,7 @@ function applyAppMode() {
   { const pl = document.getElementById('nav-prog-label'); if (pl) pl.textContent = appModeOf() === 'kaishu' ? 'Bitácora' : 'Progreso'; }
   const m = appModeOf(), el = document.getElementById('mode-current');
   if (el) el.textContent = MODE_NAMES[m] + (m === 'sin' ? ' · estilo ' + (profile.appStyle === 'moderno' ? 'moderno' : 'clásico') : '');
+  refreshAccent();
 }
 let _modeSel = 'clasico', _modeStyleSel = 'clasico', _modeOnboarding = false;
 function renderModeScreen() {
@@ -9695,6 +9671,7 @@ window.chooseKaishu = (path) => {
   const first = !profile.kaishu;
   if (first) profile.kaishu = { path, name: 'Kaishu', startedAt: new Date().toISOString(), seenLevel: 0 };
   else profile.kaishu.path = path;
+  refreshAccent();
   autoSaveProfile(200);
   renderKaishuHeader();
   _kzPreview = null;
